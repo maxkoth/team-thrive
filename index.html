@@ -93,11 +93,14 @@
     }
 
     /* Base: a long lift, up from well below with a little scale on it.
-       Five and a half rem of travel rather than two — the motion is
-       meant to be noticed. */
+       Travel is a third of the screen, not a few rem. On the reference
+       site the whole outgoing slide slides up and off the top while
+       the next rises from the bottom; on a page that scrolls, the
+       nearest equivalent is content that travels much further than the
+       scroll itself, so it sweeps up into place rather than nudging. */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, var(--rev-lift, 5.5rem), 0) scale(.965);
+      transform: translate3d(0, var(--rev-lift, min(32vh, 280px)), 0) scale(.94);
       transition:
         opacity   var(--rev-dur) var(--ease-expo),
         transform var(--rev-dur) var(--ease-expo);
@@ -107,6 +110,19 @@
     .reveal.visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ...and the other half of it. On the reference site the outgoing
+       slide does not simply stop existing, it travels up and off. Here
+       an element that has climbed into the top of the screen lifts away
+       and fades, so content leaves as deliberately as it arrives. */
+    .reveal.exiting {
+      opacity: 0;
+      transform: translate3d(0, -3.5rem, 0) scale(.97);
+      transition:
+        opacity   .85s var(--ease-expo),
+        transform .85s var(--ease-expo);
+      transition-delay: 0ms;
     }
 
     /* Staggered children, set by the observer */
@@ -303,6 +319,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .words .wi { transform: none !important; transition: none !important; }
+      .reveal.exiting { opacity: 1 !important; transform: none !important; }
       .reveal, .wipe, .reveal-media, .js .hero-inner > * {
         opacity: 1 !important;
         filter: none !important;
@@ -2606,6 +2623,50 @@ function smoothNav(selector) {
   }, { threshold: 0, rootMargin: '0px 0px -32% 0px' });
 
   nodes.forEach(function(el) { revealObserver.observe(el); });
+
+  /* 4 — the exit: the outgoing half of the reference site's slide.
+         An IntersectionObserver is no use here. Intersection flips on
+         whichever edge crosses the root, so for a tall block it only
+         stops intersecting once the element is already off screen —
+         the animation would never be seen. Instead each element's
+         position is measured once and compared against a line during
+         scroll, which needs no layout reads per frame.
+
+         The rule is that an element exits when the whole of it sits in
+         the top 45% of the screen, so it is already on its way out and
+         nothing fades while it is still being read. */
+  var tops = [], heights = [];
+  function measure() {
+    var sy = window.scrollY;
+    nodes.forEach(function(el, i) {
+      var r = el.getBoundingClientRect();
+      tops[i]    = r.top + sy;
+      heights[i] = r.height;
+    });
+  }
+
+  var exitTicking = false;
+  function exitScan() {
+    exitTicking = false;
+    var line = window.scrollY + window.innerHeight * 0.45;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var out = el.classList.contains('visible') &&
+                (tops[i] + heights[i]) < line;
+      if (out !== el.classList.contains('exiting')) el.classList.toggle('exiting', out);
+    }
+  }
+
+  measure();
+  exitScan();
+  window.addEventListener('scroll', function() {
+    if (!exitTicking) { exitTicking = true; requestAnimationFrame(exitScan); }
+  }, { passive: true });
+  window.addEventListener('resize', function() { measure(); exitScan(); }, { passive: true });
+  window.addEventListener('load',   function() { measure(); exitScan(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function() { measure(); exitScan(); });
+  }
 })();
 
 /* ── Nav retract + section title ─────────────────────────────────── */
