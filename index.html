@@ -86,17 +86,18 @@
     :root {
       --ease-expo:  cubic-bezier(.19, 1, .22, 1);
       --ease-quart: cubic-bezier(.165, .84, .44, 1);
-      --rev-dur:    1.3s;
-      --wipe-dur:   1.6s;   /* their headline figure */
-      --media-dur:  2s;     /* their blurred-media figure */
-      --stagger:    90ms;
+      --rev-dur:    1.4s;
+      --word-dur:   1.15s;
+      --wipe-dur:   1.6s;
+      --media-dur:  2.1s;
     }
 
-
-    /* Base: lift + fade */
+    /* Base: a long lift, up from well below with a little scale on it.
+       Five and a half rem of travel rather than two — the motion is
+       meant to be noticed. */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 2rem, 0);
+      transform: translate3d(0, var(--rev-lift, 5.5rem), 0) scale(.965);
       transition:
         opacity   var(--rev-dur) var(--ease-expo),
         transform var(--rev-dur) var(--ease-expo);
@@ -105,13 +106,39 @@
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     /* Staggered children, set by the observer */
-    .reveal-delay-1 { --rev-delay: 90ms;  }
-    .reveal-delay-2 { --rev-delay: 180ms; }
-    .reveal-delay-3 { --rev-delay: 270ms; }
+    .reveal-delay-1 { --rev-delay: 150ms; }
+    .reveal-delay-2 { --rev-delay: 300ms; }
+    .reveal-delay-3 { --rev-delay: 450ms; }
+
+    /* ── Headlines rise word by word ────────────────────────────────
+       Each word sits in its own overflow-hidden box and starts fully
+       below it, so the line is genuinely absent and then climbs into
+       place one word at a time. This is the large, obvious gesture;
+       the diagonal mask below is kept only for the small labels. */
+    .reveal.words { opacity: 1; transform: none; }   /* the words move, not the block */
+    .has-words    { --rev-lift: 2rem; }
+
+    .words .w {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: .14em;    /* room for descenders inside the clip */
+      margin-bottom: -.14em;
+    }
+    .words .wi {
+      display: inline-block;
+      transform: translate3d(0, 115%, 0);
+      transition: transform var(--word-dur) var(--ease-expo);
+      transition-delay: calc(var(--i, 0) * 70ms);
+      will-change: transform;
+    }
+    /* the heading may itself be the revealing element, or sit inside one */
+    .words.visible .wi,
+    .reveal.visible .words .wi { transform: translate3d(0, 0, 0); }
 
     /* Headline treatment — diagonal mask wipe.
        Two mask layers composited together: a solid one and a 45° gradient
@@ -153,23 +180,23 @@
       }
     }
 
-    /* Media — de-blur and settle. They blur by 20px and take 2s with a
-       0.3s delay, so the image lands after the text that introduces it. */
+    /* Media — a heavy de-blur, up from below and out of a real scale,
+       landing a beat behind the text that introduces it. */
     .reveal-media {
       opacity: 0;
-      filter: blur(20px);
-      transform: scale(1.03);
+      filter: blur(26px);
+      transform: translate3d(0, 4rem, 0) scale(.88);
       transition:
         opacity   var(--media-dur) var(--ease-quart),
         filter    var(--media-dur) var(--ease-expo),
         transform var(--media-dur) var(--ease-expo);
-      transition-delay: calc(var(--rev-delay, 0ms) + 300ms);
+      transition-delay: calc(var(--rev-delay, 0ms) + 260ms);
       will-change: opacity, filter, transform;
     }
     .reveal-media.visible {
       opacity: 1;
       filter: blur(0);
-      transform: none;
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     /* Hero entrance on first paint — the one thing a visitor sees
@@ -177,17 +204,17 @@
        Scoped to .js so the hero is never hidden without JavaScript. */
     .js .hero-inner > * {
       opacity: 0;
-      transform: translate3d(0, 1.75rem, 0);
-      animation: hero-in 1.1s var(--ease-expo) forwards;
+      transform: translate3d(0, 4.5rem, 0) scale(.95);
+      animation: hero-in 1.5s var(--ease-expo) forwards;
     }
     @keyframes hero-in {
-      to { opacity: 1; transform: translateZ(0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    .hero-inner > *:nth-child(1) { animation-delay: .10s; }
-    .hero-inner > *:nth-child(2) { animation-delay: .22s; }
-    .hero-inner > *:nth-child(3) { animation-delay: .34s; }
-    .hero-inner > *:nth-child(4) { animation-delay: .46s; }
-    .hero-inner > *:nth-child(5) { animation-delay: .58s; }
+    .hero-inner > *:nth-child(1) { animation-delay: .12s; }
+    .hero-inner > *:nth-child(2) { animation-delay: .32s; }
+    .hero-inner > *:nth-child(3) { animation-delay: .52s; }
+    .hero-inner > *:nth-child(4) { animation-delay: .72s; }
+    .hero-inner > *:nth-child(5) { animation-delay: .92s; }
 
     /* Their page background crossfades between sections, which is a
        large part of why their scroll reads as slides. It was built here
@@ -275,6 +302,7 @@
     @media (max-width: 768px) { #nav-title { display: none; } }
 
     @media (prefers-reduced-motion: reduce) {
+      .words .wi { transform: none !important; transition: none !important; }
       .reveal, .wipe, .reveal-media, .js .hero-inner > * {
         opacity: 1 !important;
         filter: none !important;
@@ -2487,16 +2515,54 @@ function smoothNav(selector) {
     return;
   }
 
-  /* 1 — classify each element so it gets the right treatment.
-         Headings and eyebrow labels wipe in diagonally; images, video
-         and phone screens de-blur; everything else lifts and fades. */
-  var WIPE  = 'h1,h2,h3,.demo-video-label,.foundation-eyebrow,.manifesto-sub,.hero-eyebrow';
+  /* 1 — split a heading into per-word boxes so each word can climb up
+         from behind its own clip. Headings that are not plain text are
+         left alone: the hero h1 holds the sport cycler, and rebuilding
+         it would break the typing. */
+  function splitWords(el) {
+    if (!el || el.dataset.split || el.children.length) return false;
+    var text = (el.textContent || '').trim();
+    if (!text || text.length > 140) return false;
+
+    var words = text.split(/\s+/);
+    el.textContent = '';
+    words.forEach(function(word, i) {
+      var box  = document.createElement('span');
+      var slug = document.createElement('span');
+      box.className  = 'w';
+      slug.className = 'wi';
+      slug.textContent = word;
+      slug.style.setProperty('--i', i);
+      box.appendChild(slug);
+      el.appendChild(box);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    el.dataset.split = '1';
+    return true;
+  }
+
+  /* 2 — classify each element. Headings rise word by word, small
+         labels keep the diagonal mask, media de-blurs, the rest lifts. */
+  var HEAD  = 'h1,h2,h3';
+  var LABEL = '.demo-video-label,.foundation-eyebrow,.manifesto-sub,.hero-eyebrow';
   var MEDIA = 'img,video,picture,canvas';
 
   nodes.forEach(function(el) {
-    if (el.matches(WIPE))                       el.classList.add('wipe');
-    else if (el.matches(MEDIA) ||
-             el.querySelector(MEDIA))           el.classList.add('reveal-media');
+    if (el.matches(HEAD)) {
+      if (splitWords(el)) el.classList.add('words');
+      else                el.classList.add('wipe');
+      return;
+    }
+    /* a heading wrapped in a revealing container — split the heading and
+       shorten the container's own lift so the two do not compound */
+    var inner = el.querySelector(HEAD);
+    if (inner && splitWords(inner)) {
+      inner.classList.add('words');   /* driven by the container's .visible */
+      el.classList.add('has-words');
+      return;
+    }
+    if (el.matches(LABEL)) { el.classList.add('wipe'); return; }
+    if (el.matches(MEDIA) || el.querySelector(MEDIA)) el.classList.add('reveal-media');
   });
 
   /* 2 — stagger siblings that reveal together, so a row of cards
@@ -2520,7 +2586,15 @@ function smoothNav(selector) {
   /* 3 — reveal on entry, and reset once the element has scrolled back
          below the fold, so the animation replays on the way up.
          Elements that leave over the TOP stay revealed — you never
-         watch something you have already read fade away. */
+         watch something you have already read fade away.
+
+         The -32% bottom margin is the important number. Firing as soon
+         as an element peeks in at the bottom edge is why scroll motion
+         so often goes unnoticed: by the time your eye has travelled
+         down to it the animation is long over, and all you ever see is
+         settled content. Holding the trigger until the element is a
+         third of the way up the screen puts the motion where the
+         reader is actually looking. */
   var revealObserver = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
       if (e.isIntersecting) {
@@ -2529,7 +2603,7 @@ function smoothNav(selector) {
         e.target.classList.remove('visible');
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -32% 0px' });
 
   nodes.forEach(function(el) { revealObserver.observe(el); });
 })();
