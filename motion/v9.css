@@ -1,5 +1,5 @@
 /* TeamThrive transition study — Ball.
-   The camera pulls back out of a ball. It spins up until it fills the screen, the page changes inside it, then it keeps growing and falls away — and it is a different sport each time.
+   The camera pulls back out of a ball — a lit sphere that spins up until it covers the screen, changes the page inside itself, then grows past you and falls out of focus. A different sport each time.
    Loaded only for ?motion=v9; the page itself is unchanged. */
 
     /* The scroll-reveal layer this variant replaces. */
@@ -79,13 +79,13 @@
     .slide {
       opacity: 0;
       transform: scale(1.06);
-      transition: opacity .18s ease .3s, transform .62s cubic-bezier(.19,1,.22,1) .3s,
-                  visibility 0s linear .8s;
+      transition: opacity .18s ease .32s, transform .66s cubic-bezier(.19,1,.22,1) .32s,
+                  visibility 0s linear .9s;
     }
     .slide.above     { transform: scale(.94); }
     .slide.is-active {
       opacity: 1; transform: scale(1);
-      transition: opacity .18s ease .3s, transform .62s cubic-bezier(.19,1,.22,1) .3s, visibility 0s;
+      transition: opacity .18s ease .32s, transform .66s cubic-bezier(.19,1,.22,1) .32s, visibility 0s;
     }
 
     #deck-ball-stage {
@@ -93,26 +93,77 @@
       display: grid; place-items: center;
       pointer-events: none; overflow: hidden;
     }
+    /* A wash of brand colour that arrives with the ball and gives it
+       something to be lit against, so it is not a cut-out on a page. */
+    #deck-ball-glow {
+      position: absolute; width: 1500px; height: 1500px; border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(61,220,151,.30) 0%, rgba(21,184,196,.16) 42%, rgba(11,11,13,0) 72%);
+      transform: scale(.2); opacity: 0; will-change: transform, opacity;
+    }
+    #deck-ball-glow.fly { animation: tt-glow .86s cubic-bezier(.45,0,.4,1) forwards; }
+    @keyframes tt-glow {
+      0%   { transform: scale(.07); opacity: 0; }
+      34%  { transform: scale(.85); opacity: .9; }
+      62%  { transform: scale(1.7); opacity: .5; }
+      100% { transform: scale(2.7); opacity: 0; }
+    }
+
     #deck-ball {
-      width: 240px; height: 240px;
-      transform: scale(.02) rotate(0deg);
+      position: absolute;
+      /* Big to start with, then barely scaled. Growing a 260px ball to
+         25x asks the compositor for a raster about 6500px square and
+         costs most of the frame rate; starting near the size it has to
+         end up and scaling down instead keeps one modest layer. */
+      width: 1800px; height: 1800px;
+      transform: scale(.006);
       opacity: 0;
       will-change: transform, opacity;
     }
-    #deck-ball svg { display: block; width: 100%; height: 100%; }
-    #deck-ball.fly { animation: tt-ball .78s cubic-bezier(.5,0,.4,1) forwards; }
-    /* scale 9 on a 240px ball is a 2160px circle: it covers a 1440x900
-       screen whose far corner is 849px from the middle, with margin.
-       A full-screen circle at part opacity washes the page in its own
-       colour, so the fade is kept short and finishes before the new
-       section has finished arriving. */
+
+    /* The sphere is built from stacked layers whose own content never
+       changes, so the only thing animating anywhere is a transform or
+       an opacity and the compositor can scale what it already drew.
+       An earlier version rotated a group inside one SVG, which forces
+       the browser to redraw the whole SVG every frame at whatever size
+       it has been scaled to: 27fps against the 50 the other variants
+       manage. */
+    /* Two layers, not four. The ball covers the whole screen at its
+       peak, so every extra semi-transparent layer is another full
+       screen of alpha blending: four of them cost twenty frames a
+       second. The sphere underneath is flat and opaque and carries the
+       seams, and every bit of the lighting is one fixed overlay on top
+       of it. Because the base is flat, rotating it with the seams is
+       invisible, and because the lighting does not rotate the eye
+       still reads a sphere turning rather than a disc. */
+    #deck-ball .tt-tex {
+      position: absolute; inset: 0;
+      animation: tt-ball-spin 1.5s linear infinite;
+      will-change: transform;
+    }
+    #deck-ball .tt-light { position: absolute; inset: 0; }
+    /* No border-radius anywhere: the round edge is in the bitmaps'
+       own alpha, so nothing has to be masked while it is scaled. */
+    #deck-ball canvas { display: block; width: 100%; height: 100%; }
+    @keyframes tt-ball-spin { to { transform: rotate(360deg); } }
+
+    #deck-ball.fly { animation: tt-ball .86s cubic-bezier(.45,0,.4,1) forwards; }
+    /* The far corner of a 1440x900 screen is 849px from the middle, so
+       an 1800px ball at scale 1 covers it with room to spare.
+
+       There is no blur here on purpose. A depth-of-field blur as the
+       ball goes past the lens looks right, but a CSS filter is applied
+       in the element's own space and then magnified by the scale after
+       it, so the browser rasterises a 6500px blur in software: it cost
+       almost half the frame rate, and by the point it became visible
+       the ball had already faded out. */
     @keyframes tt-ball {
-      0%   { transform: scale(.02) rotate(0deg);   opacity: 0; }
-      10%  {                                       opacity: 1; }
-      44%  { transform: scale(9)   rotate(190deg); opacity: 1; }
-      57%  { transform: scale(13)  rotate(240deg); opacity: 1; }
-      69%  { transform: scale(19)  rotate(282deg); opacity: 0; }
-      100% { transform: scale(26)  rotate(330deg); opacity: 0; }
+      0%   { transform: scale(.006) translate3d(0,40px,0); opacity: 0; }
+      11%  {                                               opacity: 1; }
+      46%  { transform: scale(1)    translate3d(0,0,0);    opacity: 1; }
+      60%  { transform: scale(1.3)  translate3d(0,0,0);    opacity: 1; }
+      70%  { transform: scale(1.6)  translate3d(0,0,0);    opacity: 0; }
+      100% { transform: scale(1.9)  translate3d(0,0,0);    opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) { #deck-ball-stage { display: none; } }
   
