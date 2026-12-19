@@ -1668,6 +1668,61 @@
       .foundation-grid { grid-template-columns: 1fr; }
     }
 
+    /* ─── What's Next / In Development ──────────────────────────── */
+    #next {
+      padding: 130px 40px 120px;
+      background: var(--gray-bg);
+      border-top: 1px solid var(--border);
+    }
+    #next .foundation-card { background: var(--white); }
+    #next .foundation-grid { grid-template-columns: repeat(2, 1fr); }
+    .next-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0F766E;
+      background: rgba(45,212,191,0.14);
+      border: 1px solid rgba(45,212,191,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 22px;
+    }
+    .next-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 11px;
+      margin-bottom: 18px;
+    }
+    .next-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .next-status.live::before { background: #16A34A; }
+    .next-foot {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @media (max-width: 760px) {
+      #next { padding: 80px 20px; }
+    }
+
     /* ─── Waitlist Section ──────────────────────────────────────── */
     #waitlist { padding: 130px 24px 120px; background: var(--navy); text-align: center; }
     .waitlist-inner { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
@@ -2327,6 +2382,103 @@
   });
 })();
 </script>
+
+<!-- ╔════════════════════════════════════════════════════════════
+     WHAT'S NEXT  (web platform · AI scheduling · reports · soccer)
+     ╚════════════════════════════════════════════════════════════ -->
+<section id="next">
+  <div class="foundation-inner">
+
+    <div class="foundation-header">
+      <div class="next-eyebrow reveal">What's Next</div>
+      <h2 class="foundation-title reveal">The Next Phase.</h2>
+      <p class="foundation-subtitle reveal">
+        Clubs told us where the time still goes: retyping schedules, chasing numbers, and doing on a phone what belongs on a computer. Here's what we're building about it — and where we're taking it next.
+      </p>
+    </div>
+
+    <div class="foundation-grid">
+
+      <!-- Web platform -->
+      <div class="foundation-card reveal">
+        <div class="foundation-card-num" aria-hidden="true">01</div>
+        <div class="foundation-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="next-status">In Development</div>
+        <div class="foundation-card-title">The Whole Platform, on a Computer</div>
+        <div class="foundation-card-body">
+          Owners, administrators and coaches get everything the app does from a desktop browser. Build a season's schedule in one sitting, import a roster from a spreadsheet, set up teams and invite coaches across the whole club — the admin work that is simply faster with a keyboard and a full screen.
+        </div>
+        <div class="foundation-card-tags">
+          <span class="foundation-tag">Desktop for staff</span>
+          <span class="foundation-tag">Roster import</span>
+          <span class="foundation-tag">Season scheduling</span>
+        </div>
+      </div>
+
+      <!-- AI scheduling from a photo -->
+      <div class="foundation-card reveal reveal-delay-1">
+        <div class="foundation-card-num" aria-hidden="true">02</div>
+        <div class="foundation-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="next-status">In Development</div>
+        <div class="foundation-card-title">Photograph a Schedule. It's Already in the Calendar.</div>
+        <div class="foundation-card-body">
+          Take a picture of a printed practice schedule, a competition calendar or a tournament bracket. The AI reads the whole thing, asks about anything it can't make out, and drops every session into the right team's calendar — so one photo updates every family who needs it, instead of an evening of retyping.
+        </div>
+        <div class="foundation-card-tags">
+          <span class="foundation-tag">Photo to calendar</span>
+          <span class="foundation-tag">Multi-team sync</span>
+          <span class="foundation-tag">Fewer admin hours</span>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div class="foundation-card reveal">
+        <div class="foundation-card-num" aria-hidden="true">03</div>
+        <div class="foundation-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        </div>
+        <div class="next-status live">Live Today</div>
+        <div class="foundation-card-title">Reports That Answer Real Questions</div>
+        <div class="foundation-card-body">
+          Attendance, check-ins, payments and athlete progress across every team in the club — built from what coaches and families already do in the app, so nobody has to keep a second spreadsheet to find out how the season is actually going.
+        </div>
+        <div class="foundation-card-tags">
+          <span class="foundation-tag">Attendance &amp; check-in</span>
+          <span class="foundation-tag">Payments</span>
+          <span class="foundation-tag">Club-wide view</span>
+        </div>
+      </div>
+
+      <!-- Soccer -->
+      <div class="foundation-card reveal reveal-delay-1">
+        <div class="foundation-card-num" aria-hidden="true">04</div>
+        <div class="foundation-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7l4.5 3.3-1.7 5.3h-5.6L7.5 10.3z"/><path d="M12 2v5M2.6 9.3l4.9 1M21.4 9.3l-4.9 1M6.4 20.6l2.8-4.7M17.6 20.6l-2.8-4.7"/></svg>
+        </div>
+        <div class="next-status">In Development</div>
+        <div class="foundation-card-title">Now Building for Soccer</div>
+        <div class="foundation-card-body">
+          Our coach tools were built from a real gymnastics coach's day. The soccer version follows the Play&ndash;Practice&ndash;Play session format: the plan for the day, roll call, results against a target, a note home to each family about their own child, and an AI Coach that plans the next session from how this one went. Above it sits an academy layer, so an organisation can run several clubs, share one field schedule and one curriculum, and still let each club keep its own teams, chats and payments.
+        </div>
+        <div class="foundation-card-tags">
+          <span class="foundation-tag">Play&ndash;Practice&ndash;Play</span>
+          <span class="foundation-tag">Academy over clubs</span>
+          <span class="foundation-tag">Shaped with coaches</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="next-foot reveal">
+      Features marked <strong>In Development</strong> are designed and prototyped, not yet released &mdash; and we shape them with the coaches who will use them.
+      <a href="contact.html" style="color:#0F766E;font-weight:600;">Talk to us about a pilot</a>.
+    </p>
+  </div>
+</section>
 
 <!-- ╔════════════════════════════════════════════════════════════
      THE FOUNDATION  (replaces THE OPPORTUNITY stats)
