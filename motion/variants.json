@@ -23,5 +23,15 @@
     "id": "v5",
     "name": "Sidestep",
     "blurb": "The deck runs sideways. Panels leave to the left and arrive from the right, with a slight tilt so it reads as a reel rather than a slideshow."
+  },
+  {
+    "id": "v6",
+    "name": "Broadcast",
+    "blurb": "Angled team-colour bands whip across the screen the way they do between plays on a broadcast, and the page has already changed when they clear. A scoreboard counts the sections."
+  },
+  {
+    "id": "v7",
+    "name": "Kickoff",
+    "blurb": "No graphics, just athletic timing. The panel you leave accelerates away under a motion streak, and the one arriving overshoots and settles the way a body does when it plants."
   }
 ]

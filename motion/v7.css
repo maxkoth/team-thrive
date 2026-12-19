@@ -1,0 +1,161 @@
+/* TeamThrive transition study — Kickoff.
+   No graphics, just athletic timing. The panel you leave accelerates away under a motion streak, and the one arriving overshoots and settles the way a body does when it plants.
+   Loaded only for ?motion=v7; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.deck, html.deck body { height: 100%; overflow: hidden; }
+    html.deck body { position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .slide-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide-scroll::-webkit-scrollbar { display: none; }
+    .slide-scroll > * { min-height: 100%; }
+
+    /* Visibility is switched only after the move has finished, so the
+       outgoing slide is still painted while it travels. */
+    .slide            { visibility: hidden; }
+    .slide.is-active  { visibility: visible; }
+
+    /* Progress rail — the reference site carries one too. */
+    #deck-rail {
+      position: fixed; z-index: 9400;
+      right: 26px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    #deck-rail button {
+      width: 8px; height: 8px; padding: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42);
+      background: transparent; cursor: pointer;
+      transition: background .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    #deck-rail button[aria-current="true"] {
+      background: var(--green, #3DDC97);
+      border-color: var(--green, #3DDC97);
+      transform: scale(1.5);
+    }
+    #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    @media (max-width: 768px) { #deck-rail { right: 12px; } }
+
+    #deck-count {
+      position: fixed; z-index: 9400; left: 30px; bottom: 26px;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      color: rgba(255,255,255,.5); pointer-events: none;
+      mix-blend-mode: difference;
+    }
+    @media (max-width: 768px) { #deck-count { left: 16px; bottom: 16px; } }
+
+    /* The ticker is a band inside the hero slide here, not a page strip. */
+    html.deck #ticker { position: relative !important; }
+    html.deck #hero-fade { pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none !important; }
+    }
+
+    /* Entering: fast off the mark, then a small overshoot and settle. */
+    .slide.is-active {
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform .78s cubic-bezier(.13,.9,.2,1.055),
+                  opacity .3s ease,
+                  visibility 0s;
+      opacity: 1;
+    }
+    /* Parked below, and the curve used when a panel drops back down. */
+    .slide {
+      transform: translate3d(0, 112%, 0) scale(.99);
+      opacity: 1;
+      transition: transform .54s cubic-bezier(.5,0,.9,.35),
+                  opacity .3s ease .3s,
+                  visibility 0s linear .8s;
+    }
+    /* Leaving upward: accelerating, never decelerating. */
+    .slide.above {
+      transform: translate3d(0, -112%, 0) scale(.99);
+      transition: transform .54s cubic-bezier(.5,0,.9,.35),
+                  opacity .3s ease .3s,
+                  visibility 0s linear .8s;
+    }
+
+    /* Speed lines. A directional blur reads better but has to be an
+       SVG filter, which rasterises the whole screen in software and
+       costs two thirds of the frame rate even on two panels. This is
+       transform and opacity only, so it stays on the compositor. */
+    #deck-rush {
+      position: fixed; inset: -20% 0; z-index: 9280; pointer-events: none;
+      opacity: 0;
+      background: repeating-linear-gradient(to bottom,
+        rgba(255,255,255,0) 0 7px,
+        rgba(61,220,151,.22) 7px 8px,
+        rgba(255,255,255,0) 8px 15px,
+        rgba(244,244,245,.16) 15px 16px);
+      will-change: transform, opacity;
+    }
+    #deck-rush.fire { animation: tt-rush .46s cubic-bezier(.4,0,.6,1) forwards; }
+    #deck-rush.back { animation: tt-rush-back .46s cubic-bezier(.4,0,.6,1) forwards; }
+    @keyframes tt-rush {
+      0%   { opacity: 0;   transform: translate3d(0, 14%, 0)  scaleY(.6); }
+      28%  { opacity: .95; transform: translate3d(0, 0, 0)    scaleY(1.9); }
+      100% { opacity: 0;   transform: translate3d(0, -26%, 0) scaleY(2.6); }
+    }
+    @keyframes tt-rush-back {
+      0%   { opacity: 0;   transform: translate3d(0, -14%, 0) scaleY(.6); }
+      28%  { opacity: .95; transform: translate3d(0, 0, 0)    scaleY(1.9); }
+      100% { opacity: 0;   transform: translate3d(0, 26%, 0)  scaleY(2.6); }
+    }
+
+    /* The line that snaps across at the hand-off. */
+    #deck-line {
+      position: fixed; left: 0; right: 0; top: 50%; height: 2px; z-index: 9300;
+      background: linear-gradient(90deg, transparent, var(--green, #3DDC97) 18%, #FFF 50%, var(--green, #3DDC97) 82%, transparent);
+      transform: scaleX(0); transform-origin: 0 50%;
+      opacity: 0; pointer-events: none;
+    }
+    #deck-line.fire {
+      animation: tt-line .62s cubic-bezier(.5,0,.3,1) forwards;
+    }
+    @keyframes tt-line {
+      0%   { transform: scaleX(0);   transform-origin: 0 50%;   opacity: 1; }
+      44%  { transform: scaleX(1);   transform-origin: 0 50%;   opacity: 1; }
+      45%  { transform: scaleX(1);   transform-origin: 100% 50%; opacity: 1; }
+      100% { transform: scaleX(0);   transform-origin: 100% 50%; opacity: 0; }
+    }
+
+    #deck-count {
+      left: 30px; bottom: 26px; mix-blend-mode: normal;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px; letter-spacing: .18em; color: #F4F4F5;
+      background: rgba(10,10,12,.82);
+      border: 1px solid rgba(61,220,151,.5);
+      border-left: 3px solid var(--green, #3DDC97);
+      border-radius: 4px; padding: 7px 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #deck-rush { display: none; }
+      #deck-line { display: none; }
+    }
+  

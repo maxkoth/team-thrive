@@ -1,0 +1,133 @@
+/* TeamThrive transition study — Broadcast.
+   Angled team-colour bands whip across the screen the way they do between plays on a broadcast, and the page has already changed when they clear. A scoreboard counts the sections.
+   Loaded only for ?motion=v6; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.deck, html.deck body { height: 100%; overflow: hidden; }
+    html.deck body { position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .slide-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide-scroll::-webkit-scrollbar { display: none; }
+    .slide-scroll > * { min-height: 100%; }
+
+    /* Visibility is switched only after the move has finished, so the
+       outgoing slide is still painted while it travels. */
+    .slide            { visibility: hidden; }
+    .slide.is-active  { visibility: visible; }
+
+    /* Progress rail — the reference site carries one too. */
+    #deck-rail {
+      position: fixed; z-index: 9400;
+      right: 26px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    #deck-rail button {
+      width: 8px; height: 8px; padding: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42);
+      background: transparent; cursor: pointer;
+      transition: background .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    #deck-rail button[aria-current="true"] {
+      background: var(--green, #3DDC97);
+      border-color: var(--green, #3DDC97);
+      transform: scale(1.5);
+    }
+    #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    @media (max-width: 768px) { #deck-rail { right: 12px; } }
+
+    #deck-count {
+      position: fixed; z-index: 9400; left: 30px; bottom: 26px;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      color: rgba(255,255,255,.5); pointer-events: none;
+      mix-blend-mode: difference;
+    }
+    @media (max-width: 768px) { #deck-count { left: 16px; bottom: 16px; } }
+
+    /* The ticker is a band inside the hero slide here, not a page strip. */
+    html.deck #ticker { position: relative !important; }
+    html.deck #hero-fade { pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none !important; }
+    }
+
+    .slide {
+      opacity: 0;
+      transform: translate3d(0, 7vh, 0);
+      transition: opacity .24s ease .35s,
+                  transform .5s cubic-bezier(.19,1,.22,1) .35s,
+                  visibility 0s linear .9s;
+    }
+    .slide.above     { transform: translate3d(0, -7vh, 0); }
+    .slide.is-active {
+      opacity: 1; transform: none;
+      transition: opacity .24s ease .35s,
+                  transform .5s cubic-bezier(.19,1,.22,1) .35s,
+                  visibility 0s;
+    }
+
+    /* Four skewed bands, wider than the screen so the skew never
+       exposes a corner, each one a beat behind the last. */
+    #deck-bands {
+      position: fixed; top: -12%; bottom: -12%; left: -24%; right: -24%;
+      z-index: 9300; pointer-events: none; display: flex;
+    }
+    #deck-bands i {
+      flex: 1 1 0;
+      transform: translate3d(128%, 0, 0) skewX(-15deg);
+      transition: transform .37s cubic-bezier(.72,0,.28,1);
+    }
+    #deck-bands i:nth-child(1) { background: var(--green, #3DDC97); }
+    #deck-bands i:nth-child(2) { background: #15B8C4; }
+    #deck-bands i:nth-child(3) { background: #F4F4F5; }
+    #deck-bands i:nth-child(4) { background: #0B0B0D; }
+
+    #deck-bands.cover i { transform: translate3d(0, 0, 0) skewX(-15deg); }
+    #deck-bands.cover i:nth-child(2) { transition-delay: .035s; }
+    #deck-bands.cover i:nth-child(3) { transition-delay: .07s;  }
+    #deck-bands.cover i:nth-child(4) { transition-delay: .105s; }
+
+    #deck-bands.clear i { transform: translate3d(-128%, 0, 0) skewX(-15deg); }
+    #deck-bands.clear i:nth-child(3) { transition-delay: .035s; }
+    #deck-bands.clear i:nth-child(2) { transition-delay: .07s;  }
+    #deck-bands.clear i:nth-child(1) { transition-delay: .105s; }
+
+    #deck-bands.reset i { transition: none; transform: translate3d(128%, 0, 0) skewX(-15deg); }
+
+    /* Scoreboard */
+    #deck-count {
+      left: 30px; bottom: 26px; mix-blend-mode: normal;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px; letter-spacing: .18em; color: #F4F4F5;
+      background: rgba(10,10,12,.82);
+      border: 1px solid rgba(61,220,151,.5);
+      border-left: 3px solid var(--green, #3DDC97);
+      border-radius: 4px; padding: 7px 13px;
+    }
+    @media (prefers-reduced-motion: reduce) { #deck-bands { display: none; } }
+  

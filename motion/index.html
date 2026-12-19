@@ -51,6 +51,12 @@
   }
   .name { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
   .blurb { color: var(--muted); font-size: 15px; margin-top: 8px; padding-left: 38px; }
+  .tag {
+    margin-left: auto; font-size: 10px; font-weight: 600; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--bg); background: var(--green);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  a.card.sport { border-color: rgba(61,220,151,.28); }
   .note {
     margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 14px;
@@ -99,15 +105,30 @@
       <div class="row"><span class="num">05</span><span class="name">Sidestep</span></div>
       <p class="blurb">The deck runs sideways. Sections leave to the left and arrive from the right with a slight tilt, so it reads as a reel rather than a slideshow.</p>
     </a></li>
+
+    <li><a class="card sport" href="../?motion=v6">
+      <div class="row"><span class="num">06</span><span class="name">Broadcast</span><span class="tag">Sport</span></div>
+      <p class="blurb">Angled team-colour bands whip across the screen the way they do between plays on a broadcast, and the page has already changed when they clear. A scoreboard counts the sections.</p>
+    </a></li>
+
+    <li><a class="card sport" href="../?motion=v7">
+      <div class="row"><span class="num">07</span><span class="name">Kickoff</span><span class="tag">Sport</span></div>
+      <p class="blurb">No graphics, just athletic timing. The section you leave accelerates away under a blur of speed lines, and the one arriving overshoots and plants, the way a body does when it stops.</p>
+    </a></li>
   </ul>
 
   <p class="note">
-    One, three, four and five replace scrolling with a full screen at a time,
-    the way the reference site does — a wheel turn, a swipe or an arrow key
-    moves you on, and a section longer than the screen scrolls inside itself
-    first. Two keeps the ordinary scrollbar. Nothing here changes the live
-    site: the homepage only picks one of these up when the address ends in
-    <code>?motion=v1</code> through <code>?motion=v5</code>.
+    Six and seven are the two that are meant to feel like sport rather than
+    like software: one borrows the graphics of a broadcast, the other borrows
+    the way an athlete moves.
+  </p>
+  <p class="note" style="margin-top:14px;border:0;padding-top:0">
+    Every one of these except two replaces scrolling with a full screen at a
+    time, the way the reference site does — a wheel turn, a swipe or an arrow
+    key moves you on, and a section longer than the screen scrolls inside
+    itself first. Two keeps the ordinary scrollbar. Nothing here changes the
+    live site: the homepage only picks one of these up when the address ends
+    in <code>?motion=v1</code> through <code>?motion=v7</code>.
   </p>
 
   <a class="back" href="../">&larr; The site as it is now</a>
