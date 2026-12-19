@@ -1,0 +1,92 @@
+/* TeamThrive transition study — Depth.
+   Panels come toward you. The one you are leaving scales up and blurs past the camera while the next rises out of focus from behind it.
+   Loaded only for ?motion=v4; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.deck, html.deck body { height: 100%; overflow: hidden; }
+    html.deck body { position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .slide-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide-scroll::-webkit-scrollbar { display: none; }
+    .slide-scroll > * { min-height: 100%; }
+
+    /* Visibility is switched only after the move has finished, so the
+       outgoing slide is still painted while it travels. */
+    .slide            { visibility: hidden; }
+    .slide.is-active  { visibility: visible; }
+
+    /* Progress rail — the reference site carries one too. */
+    #deck-rail {
+      position: fixed; z-index: 9400;
+      right: 26px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    #deck-rail button {
+      width: 8px; height: 8px; padding: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42);
+      background: transparent; cursor: pointer;
+      transition: background .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    #deck-rail button[aria-current="true"] {
+      background: var(--green, #3DDC97);
+      border-color: var(--green, #3DDC97);
+      transform: scale(1.5);
+    }
+    #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    @media (max-width: 768px) { #deck-rail { right: 12px; } }
+
+    #deck-count {
+      position: fixed; z-index: 9400; left: 30px; bottom: 26px;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      color: rgba(255,255,255,.5); pointer-events: none;
+      mix-blend-mode: difference;
+    }
+    @media (max-width: 768px) { #deck-count { left: 16px; bottom: 16px; } }
+
+    /* The ticker is a band inside the hero slide here, not a page strip. */
+    html.deck #ticker { position: relative !important; }
+    html.deck #hero-fade { pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none !important; }
+    }
+
+    .slide {
+      opacity: 0;
+      transform: scale(.84);
+      filter: blur(18px);
+      transition: opacity .8s ease, transform 1s cubic-bezier(.19,1,.22,1),
+                  filter .8s ease, visibility 0s linear 1s;
+    }
+    .slide.above { opacity: 0; transform: scale(1.22); filter: blur(24px); }
+    .slide.is-active {
+      opacity: 1; transform: scale(1); filter: blur(0);
+      transition: opacity .8s ease, transform 1s cubic-bezier(.19,1,.22,1),
+                  filter .8s ease, visibility 0s;
+    }
+  

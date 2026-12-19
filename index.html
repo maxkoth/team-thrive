@@ -39,6 +39,34 @@
        hidden. Without it the hero renders normally rather than blank. -->
   <script>document.documentElement.className += ' js';</script>
 
+  <!-- Transition studies. Five alternative ways the page can move
+       between sections, for picking one. Each is a stylesheet and a
+       script under /motion. Nothing loads, and the page behaves exactly
+       as it always has, unless the URL asks for one by name:
+         teamthrive.com/?motion=v1   conveyor
+         teamthrive.com/?motion=v2   stack
+         teamthrive.com/?motion=v3   curtain
+         teamthrive.com/?motion=v4   depth
+         teamthrive.com/?motion=v5   sidestep
+       The page content is the same in every case; only the movement
+       between sections changes. -->
+  <script>
+  (function () {
+    var m = /[?&]motion=(v[1-5])\b/.exec(location.search);
+    if (!m) return;
+    var id = m[1];
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'motion/' + id + '.css';
+    document.head.appendChild(link);
+    var s = document.createElement('script');
+    s.src = 'motion/' + id + '.js';
+    s.defer = true;                 /* runs once the sections exist */
+    document.head.appendChild(s);
+    document.documentElement.setAttribute('data-motion', id);
+  })();
+  </script>
+
   <style>
     /* ─── Reset ─────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

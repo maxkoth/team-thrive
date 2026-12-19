@@ -1,0 +1,27 @@
+[
+  {
+    "id": "v1",
+    "name": "Conveyor",
+    "blurb": "The outgoing panel slides straight up and off the top while the next one rises into its place. This is the closest copy of the site Aliza sent."
+  },
+  {
+    "id": "v2",
+    "name": "Stack",
+    "blurb": "The scrollbar still works normally. Each section pins to the top of the screen and the next one climbs over it like a card, dimming and shrinking the one underneath."
+  },
+  {
+    "id": "v3",
+    "name": "Curtain",
+    "blurb": "A full-screen brand panel sweeps across, the page changes behind it, and it sweeps away. The hardest cut of the five, and the most branded."
+  },
+  {
+    "id": "v4",
+    "name": "Depth",
+    "blurb": "Panels come toward you. The one you are leaving scales up and blurs past the camera while the next rises out of focus from behind it."
+  },
+  {
+    "id": "v5",
+    "name": "Sidestep",
+    "blurb": "The deck runs sideways. Panels leave to the left and arrive from the right, with a slight tilt so it reads as a reel rather than a slideshow."
+  }
+]
