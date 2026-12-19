@@ -31,7 +31,9 @@
       scrollbar-width: none;
     }
     .slide-scroll::-webkit-scrollbar { display: none; }
-    .slide-scroll > * { min-height: 100%; }
+    /* Only the section itself fills the slide; a short companion
+       element such as the ticker keeps its own height. */
+    .slide-scroll > *:first-child { min-height: 100%; }
 
     /* Visibility is switched only after the move has finished, so the
        outgoing slide is still painted while it travels. */

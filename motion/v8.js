@@ -66,7 +66,19 @@
                 'Inside The App', ''];
 
   var idx = 0, drag = 0, settling = false;
-  function vh() { return window.innerHeight; }
+
+  /* One source of truth for the step distance. The cells are sized from
+     this too, so a panel is always exactly one step tall. */
+  var lastVH = 0;
+  function syncVH() {
+    var h = window.innerHeight;
+    if (Math.abs(h - lastVH) < 2) return false;
+    lastVH = h;
+    document.documentElement.style.setProperty('--film-vh', h + 'px');
+    return true;
+  }
+  syncVH();
+  function vh() { return lastVH; }
 
   /* The reference site caps how far the rubber band stretches at
      roughly a third of the screen, and fades the panel as it goes. */
@@ -91,7 +103,15 @@
   }
 
   function settle(toIdx) {
+    var prev = idx;
     idx = Math.max(0, Math.min(cells.length - 1, toIdx));
+    if (idx !== prev) {
+      /* A panel taller than the screen scrolls inside itself, so arrive
+         at the top going forward and at the bottom coming back, instead
+         of wherever it happened to be left. */
+      var c = cells[idx];
+      c.scrollTop = idx > prev ? 0 : Math.max(0, c.scrollHeight - c.clientHeight);
+    }
     drag = 0;
     settling = true;
     film.classList.add('settling');
@@ -138,22 +158,47 @@
     }, 90);
   }, { passive: false });
 
-  var ty = null, tDrag = 0;
-  window.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; tDrag = 0; }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    if (ty === null || settling) return;
-    tDrag = e.touches[0].clientY - ty;
-    if (canScroll(tDrag < 0 ? 1 : -1)) return;
-    var cap = MAX_DRAG();
-    drag = Math.max(-cap, Math.min(cap, tDrag));
-    place(drag);
+  /* Touch. The listener has to be non-passive: a passive one cannot
+     stop the browser scrolling the page underneath, so the filmstrip
+     and the native scroll both move and the page fights the finger.
+     Each gesture decides once, on the first few pixels, whether the
+     panel scrolls itself or the strip moves, and keeps that decision
+     until the finger lifts. */
+  var ty = null, dragging = false;
+
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { ty = null; dragging = false; return; }
+    ty = e.touches[0].clientY;
+    drag = 0;
+    dragging = false;
   }, { passive: true });
-  window.addEventListener('touchend', function () {
-    if (ty === null) return;
+
+  window.addEventListener('touchmove', function (e) {
+    if (ty === null || settling || e.touches.length !== 1) return;
+    var d = e.touches[0].clientY - ty;
+    if (!dragging) {
+      if (Math.abs(d) < 6) return;                  /* a tap stays a tap */
+      if (canScroll(d < 0 ? 1 : -1)) { ty = null; return; }  /* the panel scrolls */
+      dragging = true;
+      ty = e.touches[0].clientY;                    /* measure the drag from here */
+      d = 0;
+    }
+    e.preventDefault();
+    var cap = MAX_DRAG();
+    if ((idx === 0 && d > 0) || (idx === cells.length - 1 && d < 0)) d *= 0.35;
+    drag = Math.max(-cap, Math.min(cap, d));
+    place(drag);
+  }, { passive: false });
+
+  function endTouch() {
     ty = null;
+    if (!dragging) { drag = 0; return; }
+    dragging = false;
     if (Math.abs(drag) > COMMIT_AT()) settle(idx + (drag < 0 ? 1 : -1));
     else settle(idx);
-  }, { passive: true });
+  }
+  window.addEventListener('touchend', endTouch, { passive: true });
+  window.addEventListener('touchcancel', endTouch, { passive: true });
 
   window.addEventListener('keydown', function (e) {
     var k = e.key;
@@ -175,7 +220,20 @@
     commit(cells.indexOf(cell));
   });
 
-  window.addEventListener('resize', function () { place(0); }, { passive: true });
+  /* iOS fires resize when the address bar slides away mid-scroll, so
+     re-measure only once the gesture is over. */
+  var resizeT = null;
+  function onResize() {
+    if (dragging || settling) { clearTimeout(resizeT); resizeT = setTimeout(onResize, 120); return; }
+    syncVH();
+    place(0);
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeT); resizeT = setTimeout(onResize, 120);
+  }, { passive: true });
+  window.addEventListener('orientationchange', function () {
+    clearTimeout(resizeT); resizeT = setTimeout(onResize, 250);
+  }, { passive: true });
 
   place(0); chrome();
   window.__film = { go: commit, at: function () { return idx; }, count: cells.length,

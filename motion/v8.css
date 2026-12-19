@@ -24,15 +24,30 @@
        and overshoots by 8.2px against their 8. */
     #film.settling { transition: transform .43s cubic-bezier(.38, .02, .28, 1.12); }
     .film-cell {
-      height: 100vh;
+      /* --film-vh is set from window.innerHeight by the script. On iOS,
+         100vh is the height with the address bar hidden while the step
+         distance is innerHeight, so using 100vh here drifts a little
+         further out of register with every step until two panels show
+         at once. The fallback is only for the moment before boot. */
+      height: var(--film-vh, 100vh);
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
     .film-cell::-webkit-scrollbar { display: none; }
-    .film-cell > * { min-height: 100vh; }
+    /* The section grows to fill the panel but never shrinks below its
+       own content, and a short companion such as the 55px ticker keeps
+       its own height. Before this, every child was given a minimum of
+       one screen, which stretched the ticker to a full blank screen you
+       had to scroll through before the page would move on. */
+    .film-cell > *:first-child { flex: 1 0 auto; min-height: 0; }
+    /* The hero asks for a full screen of its own; inside a panel it
+       shares that screen with the ticker, so let flex size it. */
+    html.film #hero { min-height: 0; }
     /* Their outgoing panel fades almost to nothing as it is dragged. */
     .film-cell > * { transition: opacity .18s linear; }
 
@@ -56,5 +71,6 @@
       #film { position: static; transform: none !important; }
       .film-cell { height: auto; overflow: visible; }
       .film-cell > * { opacity: 1 !important; }
+      .film-cell { display: block; }
     }
   
