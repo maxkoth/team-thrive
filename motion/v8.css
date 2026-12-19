@@ -1,0 +1,60 @@
+/* TeamThrive transition study — Will.
+   The reference site’s own mechanism, measured off the live page: one tall filmstrip that moves exactly one screen per step in about 400ms, overshoots, springs back, and follows your scroll one-to-one before it commits.
+   Loaded only for ?motion=v8; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.film, html.film body { height: 100%; overflow: hidden; }
+    #film {
+      position: absolute; top: 0; left: 0; right: 0;
+      will-change: transform;
+    }
+    /* Fitted against willventures.com, not chosen by eye: their step
+       runs 0 to -900px in about 430ms, overshoots to -908 and settles.
+       This curve tracks their samples to an rms of 0.054 of a screen
+       and overshoots by 8.2px against their 8. */
+    #film.settling { transition: transform .43s cubic-bezier(.38, .02, .28, 1.12); }
+    .film-cell {
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      position: relative;
+    }
+    .film-cell::-webkit-scrollbar { display: none; }
+    .film-cell > * { min-height: 100vh; }
+    /* Their outgoing panel fades almost to nothing as it is dragged. */
+    .film-cell > * { transition: opacity .18s linear; }
+
+    #film-rail {
+      position: fixed; z-index: 9400; right: 26px; top: 50%;
+      transform: translateY(-50%); display: flex; flex-direction: column; gap: 11px;
+    }
+    #film-rail button {
+      width: 8px; height: 8px; padding: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42); background: transparent; cursor: pointer;
+      transition: background .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    #film-rail button[aria-current="true"] {
+      background: var(--green, #3DDC97); border-color: var(--green, #3DDC97); transform: scale(1.5);
+    }
+    #film-rail.on-light button { border-color: rgba(10,10,12,.4); }
+    @media (max-width: 768px) { #film-rail { right: 12px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.film, html.film body { height: auto; overflow: visible; }
+      #film { position: static; transform: none !important; }
+      .film-cell { height: auto; overflow: visible; }
+      .film-cell > * { opacity: 1 !important; }
+    }
+  

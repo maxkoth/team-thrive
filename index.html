@@ -48,11 +48,15 @@
          teamthrive.com/?motion=v3   curtain
          teamthrive.com/?motion=v4   depth
          teamthrive.com/?motion=v5   sidestep
+         teamthrive.com/?motion=v6   broadcast
+         teamthrive.com/?motion=v7   kickoff
+         teamthrive.com/?motion=v8   will (copy of the reference site)
+         teamthrive.com/?motion=v9   ball
        The page content is the same in every case; only the movement
        between sections changes. -->
   <script>
   (function () {
-    var m = /[?&]motion=(v[1-7])\b/.exec(location.search);
+    var m = /[?&]motion=(v[1-9])\b/.exec(location.search);
     if (!m) return;
     var id = m[1];
     var link = document.createElement('link');

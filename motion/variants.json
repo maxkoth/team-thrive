@@ -33,5 +33,15 @@
     "id": "v7",
     "name": "Kickoff",
     "blurb": "No graphics, just athletic timing. The panel you leave accelerates away under a motion streak, and the one arriving overshoots and settles the way a body does when it plants."
+  },
+  {
+    "id": "v8",
+    "name": "Will",
+    "blurb": "The reference site’s own mechanism, measured off the live page: one tall filmstrip that moves exactly one screen per step in about 400ms, overshoots, springs back, and follows your scroll one-to-one before it commits."
+  },
+  {
+    "id": "v9",
+    "name": "Ball",
+    "blurb": "The camera pulls back out of a ball. It spins up until it fills the screen, the page changes inside it, then it keeps growing and falls away — and it is a different sport each time."
   }
 ]

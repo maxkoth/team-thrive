@@ -57,6 +57,8 @@
     padding: 3px 9px; border-radius: 999px;
   }
   a.card.sport { border-color: rgba(61,220,151,.28); }
+  .tag.alt { background: #F4F4F5; color: var(--bg); }
+  a.card.match { border-color: rgba(244,244,245,.42); }
   .note {
     margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 14px;
@@ -115,12 +117,26 @@
       <div class="row"><span class="num">07</span><span class="name">Kickoff</span><span class="tag">Sport</span></div>
       <p class="blurb">No graphics, just athletic timing. The section you leave accelerates away under a blur of speed lines, and the one arriving overshoots and plants, the way a body does when it stops.</p>
     </a></li>
+
+    <li><a class="card match" href="../?motion=v8">
+      <div class="row"><span class="num">08</span><span class="name">Will</span><span class="tag alt">Closest match</span></div>
+      <p class="blurb">Their mechanism, measured off their live page rather than guessed at: one tall filmstrip that moves exactly one screen in 430 milliseconds, overshoots by eight pixels and springs back — and that follows your scroll one-to-one, rubber-banding, before it commits.</p>
+    </a></li>
+
+    <li><a class="card sport" href="../?motion=v9">
+      <div class="row"><span class="num">09</span><span class="name">Ball</span><span class="tag">Sport</span></div>
+      <p class="blurb">The camera pulls back out of a ball. It spins up until it fills the screen, the page changes inside it, then it keeps growing and falls away — and it is a different sport each time: soccer, basketball, tennis, volleyball, baseball.</p>
+    </a></li>
   </ul>
 
   <p class="note">
-    Six and seven are the two that are meant to feel like sport rather than
-    like software: one borrows the graphics of a broadcast, the other borrows
-    the way an athlete moves.
+    <strong style="color:var(--text);font-weight:600">Eight is the direct copy.</strong>
+    It is not an impression of the reference site, it is its own numbers:
+    the step length, the 430ms, the eight-pixel overshoot and the
+    rubber band were all read off their live page and fitted.
+    Six, seven and nine are the ones meant to feel like sport rather than
+    like software — the graphics of a broadcast, the way an athlete moves,
+    and a ball you fly out of.
   </p>
   <p class="note" style="margin-top:14px;border:0;padding-top:0">
     Every one of these except two replaces scrolling with a full screen at a
@@ -128,7 +144,7 @@
     key moves you on, and a section longer than the screen scrolls inside
     itself first. Two keeps the ordinary scrollbar. Nothing here changes the
     live site: the homepage only picks one of these up when the address ends
-    in <code>?motion=v1</code> through <code>?motion=v7</code>.
+    in <code>?motion=v1</code> through <code>?motion=v9</code>.
   </p>
 
   <a class="back" href="../">&larr; The site as it is now</a>
