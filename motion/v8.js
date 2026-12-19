@@ -8,7 +8,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var SEL = ['#hero','#demo-video-section','#manifesto','#features','#ai-coach',
-             '#roles','#sport-vid-crossfade','#foundation','#waitlist',
+             '#roles','#sport-vid-crossfade','#next','#foundation','#waitlist',
              '#app-screens','#footer'];
 
   var film = document.createElement('div');
@@ -62,7 +62,8 @@
 
   var navTitle = document.querySelector('#nav-title span');
   var TITLES = ['', 'Demo', 'Manifesto', 'Platform', 'AI Coach', 'Who It Is For',
-                'Every Sport', 'Why TeamThrive', 'Get The App', 'Inside The App', ''];
+                'Every Sport', 'What Is Next', 'Why TeamThrive', 'Get The App',
+                'Inside The App', ''];
 
   var idx = 0, drag = 0, settling = false;
   function vh() { return window.innerHeight; }

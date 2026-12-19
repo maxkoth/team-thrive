@@ -245,6 +245,7 @@
     { sel: ['#ai-coach'],            title: 'AI Coach'       },
     { sel: ['#roles'],               title: 'Who It Is For'  },
     { sel: ['#sport-vid-crossfade'], title: 'Every Sport'    },
+    { sel: ['#next'],                title: 'What Is Next'   },
     { sel: ['#foundation'],          title: 'Why TeamThrive' },
     { sel: ['#waitlist'],            title: 'Get The App'    },
     { sel: ['#app-screens'],         title: 'Inside The App' },
