@@ -53,12 +53,12 @@
       transition: background .3s ease, transform .3s ease, border-color .3s ease;
     }
     #deck-rail button[aria-current="true"] {
-      background: var(--green, #3DDC97);
-      border-color: var(--green, #3DDC97);
+      background: var(--green, #22D3C5);
+      border-color: var(--green, #22D3C5);
       transform: scale(1.5);
     }
     #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
-    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #22D3C5); }
     @media (max-width: 768px) { #deck-rail { right: 12px; } }
 
     #deck-count {
@@ -132,7 +132,7 @@
     /* The line that snaps across at the hand-off. */
     #deck-line {
       position: fixed; left: 0; right: 0; top: 50%; height: 2px; z-index: 9300;
-      background: linear-gradient(90deg, transparent, var(--green, #3DDC97) 18%, #FFF 50%, var(--green, #3DDC97) 82%, transparent);
+      background: linear-gradient(90deg, transparent, var(--green, #22D3C5) 18%, #FFF 50%, var(--green, #22D3C5) 82%, transparent);
       transform: scaleX(0); transform-origin: 0 50%;
       opacity: 0; pointer-events: none;
     }
@@ -152,7 +152,7 @@
       font-size: 13px; letter-spacing: .18em; color: #F4F4F5;
       background: rgba(10,10,12,.82);
       border: 1px solid rgba(61,220,151,.5);
-      border-left: 3px solid var(--green, #3DDC97);
+      border-left: 3px solid var(--green, #22D3C5);
       border-radius: 4px; padding: 7px 13px;
     }
 

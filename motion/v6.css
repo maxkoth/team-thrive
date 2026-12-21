@@ -53,12 +53,12 @@
       transition: background .3s ease, transform .3s ease, border-color .3s ease;
     }
     #deck-rail button[aria-current="true"] {
-      background: var(--green, #3DDC97);
-      border-color: var(--green, #3DDC97);
+      background: var(--green, #22D3C5);
+      border-color: var(--green, #22D3C5);
       transform: scale(1.5);
     }
     #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
-    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #22D3C5); }
     @media (max-width: 768px) { #deck-rail { right: 12px; } }
 
     #deck-count {
@@ -104,7 +104,7 @@
       transform: translate3d(128%, 0, 0) skewX(-15deg);
       transition: transform .37s cubic-bezier(.72,0,.28,1);
     }
-    #deck-bands i:nth-child(1) { background: var(--green, #3DDC97); }
+    #deck-bands i:nth-child(1) { background: var(--green, #22D3C5); }
     #deck-bands i:nth-child(2) { background: #15B8C4; }
     #deck-bands i:nth-child(3) { background: #F4F4F5; }
     #deck-bands i:nth-child(4) { background: #0B0B0D; }
@@ -128,7 +128,7 @@
       font-size: 13px; letter-spacing: .18em; color: #F4F4F5;
       background: rgba(10,10,12,.82);
       border: 1px solid rgba(61,220,151,.5);
-      border-left: 3px solid var(--green, #3DDC97);
+      border-left: 3px solid var(--green, #22D3C5);
       border-radius: 4px; padding: 7px 13px;
     }
     @media (prefers-reduced-motion: reduce) { #deck-bands { display: none; } }

@@ -53,12 +53,12 @@
       transition: background .3s ease, transform .3s ease, border-color .3s ease;
     }
     #deck-rail button[aria-current="true"] {
-      background: var(--green, #3DDC97);
-      border-color: var(--green, #3DDC97);
+      background: var(--green, #22D3C5);
+      border-color: var(--green, #22D3C5);
       transform: scale(1.5);
     }
     #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
-    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #22D3C5); }
     @media (max-width: 768px) { #deck-rail { right: 12px; } }
 
     #deck-count {
@@ -90,7 +90,7 @@
 
     #deck-curtain {
       position: fixed; inset: 0; z-index: 9300; pointer-events: none;
-      background: linear-gradient(135deg, var(--green, #3DDC97) 0%, #15B8C4 55%, #0B0B0D 100%);
+      background: linear-gradient(135deg, var(--green, #22D3C5) 0%, #15B8C4 55%, #0B0B0D 100%);
       transform: translate3d(0, 100%, 0);
       transition: transform .42s cubic-bezier(.76,0,.24,1);
     }

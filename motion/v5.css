@@ -53,12 +53,12 @@
       transition: background .3s ease, transform .3s ease, border-color .3s ease;
     }
     #deck-rail button[aria-current="true"] {
-      background: var(--green, #3DDC97);
-      border-color: var(--green, #3DDC97);
+      background: var(--green, #22D3C5);
+      border-color: var(--green, #22D3C5);
       transform: scale(1.5);
     }
     #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
-    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #3DDC97); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #22D3C5); }
     @media (max-width: 768px) { #deck-rail { right: 12px; } }
 
     #deck-count {

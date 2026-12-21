@@ -61,7 +61,7 @@
       transition: background .3s ease, transform .3s ease, border-color .3s ease;
     }
     #film-rail button[aria-current="true"] {
-      background: var(--green, #3DDC97); border-color: var(--green, #3DDC97); transform: scale(1.5);
+      background: var(--green, #22D3C5); border-color: var(--green, #22D3C5); transform: scale(1.5);
     }
     #film-rail.on-light button { border-color: rgba(10,10,12,.4); }
     @media (max-width: 768px) { #film-rail { right: 12px; } }
