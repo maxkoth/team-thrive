@@ -64,7 +64,9 @@
       background: var(--green, #22D3C5); border-color: var(--green, #22D3C5); transform: scale(1.5);
     }
     #film-rail.on-light button { border-color: rgba(10,10,12,.4); }
-    @media (max-width: 768px) { #film-rail { right: 12px; } }
+    /* On a phone the dots sit over the content — the swipe itself is
+       the navigation there, so they are hidden. */
+    @media (max-width: 768px) { #film-rail { display: none; } }
 
     @media (prefers-reduced-motion: reduce) {
       html.film, html.film body { height: auto; overflow: visible; }

@@ -9,17 +9,15 @@
 
   var GROUPS = [
     { sel: ['#hero', '.hero-fade', '#ticker'], title: '' },
+    { sel: ['#app-screens'],         title: 'Inside The App' },
     { sel: ['#demo-video-section'],  title: 'Demo'           },
     { sel: ['#manifesto'],           title: 'Manifesto'      },
     { sel: ['#features'],            title: 'Platform'       },
-    { sel: ['#ai-coach'],            title: 'AI Coach'       },
     { sel: ['#roles'],               title: 'Who It Is For'  },
-    { sel: ['#sport-vid-crossfade'], title: 'Every Sport'    },
-    { sel: ['#next'],                title: 'What Is Next'   },
-    { sel: ['#foundation'],          title: 'Why TeamThrive' },
-    { sel: ['#waitlist'],            title: 'Get The App'    },
-    { sel: ['#app-screens'],         title: 'Inside The App' },
-    { sel: ['#footer'],              title: ''               }
+    { sel: ['#ai-coach'],            title: 'Film Room'      },
+    { sel: ['#team-strip'],          title: 'The Team'       },
+    { sel: ['#next'],                title: 'Coming Soon'    },
+    { sel: ['#waitlist', '#footer'], title: 'Get The App'    }
   ];
 
   /* ---- build the slides out of the existing sections ------------- */

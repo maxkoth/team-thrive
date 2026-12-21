@@ -7,9 +7,8 @@
 (function() {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SEL = ['#hero','#demo-video-section','#manifesto','#features','#ai-coach',
-             '#roles','#sport-vid-crossfade','#next','#foundation','#waitlist',
-             '#app-screens','#footer'];
+  var SEL = ['#hero','#app-screens','#demo-video-section','#manifesto','#features',
+             '#roles','#ai-coach','#team-strip','#next','#waitlist'];
 
   document.documentElement.classList.add('stack');
 
