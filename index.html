@@ -1681,22 +1681,53 @@
     }
 
     /* ─── What's Next / In Development ──────────────────────────── */
+    /* Dark section. It reuses the .foundation-* card structure, which is
+       built for a white page, so every colour those rules set is
+       restated here against the dark ground. */
     #next {
       padding: 130px 40px 120px;
-      background: var(--gray-bg);
-      border-top: 1px solid var(--border);
+      background: var(--h-bg);
+      border-top: 1px solid rgba(255,255,255,0.07);
     }
-    #next .foundation-card { background: var(--white); }
+    #next .foundation-title { color: var(--h-text); }
+    #next .foundation-subtitle { color: var(--h-muted); }
     #next .foundation-grid { grid-template-columns: repeat(2, 1fr); }
+    /* An id beats the .foundation-grid breakpoint below, so this
+       section has to stack itself or the cards stay in two columns
+       on a phone and the headings run off the edge of the card. */
+    @media (max-width: 900px) {
+      #next .foundation-grid { grid-template-columns: 1fr; }
+    }
+    #next .foundation-card {
+      background: var(--h-surface);
+      border-color: var(--h-border);
+    }
+    #next .foundation-card:hover {
+      border-color: rgba(34,211,197,0.4);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+    }
+    #next .foundation-card-num { color: rgba(255,255,255,0.05); }
+    #next .foundation-card-icon {
+      background: rgba(34,211,197,0.1);
+      border-color: rgba(34,211,197,0.22);
+    }
+    #next .foundation-card-icon svg { stroke: var(--h-accent); }
+    #next .foundation-card-title { color: var(--h-text); }
+    #next .foundation-card-body { color: var(--h-muted); }
+    #next .foundation-tag {
+      color: var(--h-muted);
+      background: rgba(255,255,255,0.045);
+      border-color: var(--h-border2);
+    }
     .next-eyebrow {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #0F766E;
-      background: rgba(45,212,191,0.14);
-      border: 1px solid rgba(45,212,191,0.3);
+      color: var(--h-accent);
+      background: rgba(34,211,197,0.12);
+      border: 1px solid rgba(34,211,197,0.28);
       border-radius: 100px;
       padding: 6px 16px;
       margin-bottom: 22px;
@@ -1709,9 +1740,9 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
-      background: var(--white);
-      border: 1px solid var(--border);
+      color: var(--h-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--h-border2);
       border-radius: 99px;
       padding: 4px 11px;
       margin-bottom: 18px;
@@ -1721,16 +1752,24 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--h-accent);
     }
-    .next-status.live::before { background: #16A34A; }
+    .next-status.live::before { background: #4ADE6E; }
     .next-foot {
       margin-top: 44px;
       text-align: center;
       font-size: 14px;
-      color: var(--muted);
+      color: var(--h-muted);
       line-height: 1.7;
     }
+    .next-foot strong { color: var(--h-text); }
+    .next-link {
+      color: var(--h-accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(34,211,197,0.4);
+    }
+    .next-link:hover { border-bottom-color: var(--h-accent); }
     @media (max-width: 760px) {
       #next { padding: 64px 20px; }
       #next .foundation-header { margin-bottom: 40px; }
@@ -2492,7 +2531,7 @@
 
     <p class="next-foot reveal">
       Features marked <strong>In Development</strong> are designed and prototyped, not yet released &mdash; and we shape them with the coaches who will use them.
-      <a href="contact.html" style="color:#0F766E;font-weight:600;">Talk to us about a pilot</a>.
+      <a class="next-link" href="contact.html">Talk to us about a pilot</a>.
     </p>
   </div>
 </section>
