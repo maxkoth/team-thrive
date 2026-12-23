@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — TeamThrive</title>
+  <meta name="description" content="How Team Thrive works for clubs, coaches, parents and athletes — the steps, and what it costs." />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0B0B0D; color: #F4F4F5; font-family: 'Instrument Sans', sans-serif; }
+
+    /* ── nav (shared with the other sub pages) ── */
+    .nav { position: sticky; top: 0; z-index: 100; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; background: #0B0B0D; backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .nav-logo { font-family: 'Clash Display', sans-serif; font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; white-space: nowrap; }
+    .nav-logo span { color: #22D3C5; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .nav-links a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; padding: 7px 14px; border-radius: 8px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.07); }
+    .nav-cta { background: #22D3C5; color: #0B0B0D !important; font-weight: 600; border-radius: 100px !important; padding: 8px 18px !important; }
+    .nav-cta:hover { opacity: 0.9; background: #22D3C5 !important; }
+    /* seven items is one too many for a laptop width at full size */
+    @media (max-width: 1120px) { .nav-links a { font-size: 12.5px; padding: 7px 10px; } .nav-cta { padding: 8px 14px !important; } }
+    @media (max-width: 1000px) { .nav { padding: 18px 22px; } .nav-links { gap: 1px; } .nav-links a { font-size: 12px; padding: 6px 7px; } .nav-cta { padding: 7px 13px !important; margin-left: 5px; } }
+    @media (max-width: 700px) { .nav-links { display: none; } .nav { padding: 16px 20px; } }
+
+    /* ── hero ── */
+    .page-hero { padding: 80px 40px 44px; text-align: center; max-width: 820px; margin: 0 auto; }
+    .page-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #22D3C5; margin-bottom: 16px; }
+    .page-title { font-family: 'Clash Display', sans-serif; font-size: clamp(36px, 5vw, 60px); font-weight: 700; line-height: 1.05; margin-bottom: 20px; }
+    .page-title span { color: #22D3C5; }
+    .page-sub { font-size: 17px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 580px; margin: 0 auto; }
+
+    /* ── role tabs ── */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 0 20px 8px; }
+    .tab { font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.55);
+           background: #151517; border: 1px solid rgba(255,255,255,0.11); border-radius: 100px;
+           padding: 11px 24px; cursor: pointer; transition: all 0.18s; }
+    .tab:hover { color: #fff; border-color: rgba(255,255,255,0.24); }
+    .tab[aria-selected="true"] { background: #22D3C5; border-color: #22D3C5; color: #06201E; }
+
+    .panels { max-width: 980px; margin: 0 auto; padding: 44px 40px 20px; }
+    .panel[hidden] { display: none; }
+    .panel-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+    .panel-title { font-family: 'Clash Display', sans-serif; font-size: 30px; font-weight: 700; }
+    .panel-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #22D3C5;
+                 border: 1px solid rgba(34,211,197,0.4); border-radius: 100px; padding: 4px 12px; }
+    .panel-note { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 32px; }
+
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .step { display: flex; gap: 18px; background: #151517; border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px; padding: 22px 24px; }
+    .step-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(34,211,197,0.12);
+                color: #22D3C5; font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: 14px;
+                display: flex; align-items: center; justify-content: center; }
+    .step-name { font-family: 'Clash Display', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 5px; }
+    .step-desc { font-size: 14.5px; color: rgba(255,255,255,0.52); line-height: 1.65; }
+    .step-desc a { color: #22D3C5; }
+
+    /* ── pricing ── */
+    .pricing { max-width: 980px; margin: 0 auto; padding: 60px 40px 10px; }
+    .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #22D3C5; margin-bottom: 14px; }
+    .sec-title { font-family: 'Clash Display', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; margin-bottom: 36px; }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .price-card { background: #151517; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 30px 28px; }
+    .price-for { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #22D3C5; margin-bottom: 14px; }
+    .price-fig { font-family: 'Clash Display', sans-serif; font-size: 46px; font-weight: 700; line-height: 1; margin-bottom: 10px; }
+    .price-unit { font-size: 14px; font-weight: 600; color: #22D3C5; margin-bottom: 18px; }
+    .price-body { font-size: 14.5px; color: rgba(255,255,255,0.52); line-height: 1.65; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* ── get the app ── */
+    .getapp { max-width: 980px; margin: 0 auto; padding: 56px 40px 10px; text-align: center; }
+    .store-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+    .store-btn { display: inline-flex; align-items: center; gap: 10px; background: #22D3C5; color: #06201E;
+                 font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 100px; text-decoration: none;
+                 transition: opacity 0.2s, transform 0.15s; }
+    .store-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .fineprint { max-width: 980px; margin: 0 auto; padding: 40px 40px 0; font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.75; }
+    .fineprint a { color: rgba(34,211,197,0.8); }
+
+    footer { padding: 32px 40px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; font-size: 12px; color: rgba(255,255,255,0.25); margin-top: 56px; }
+    footer a { color: rgba(255,255,255,0.3); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,0.6); }
+
+    @media (max-width: 600px) {
+      .page-hero { padding: 56px 20px 32px; }
+      .panels { padding: 32px 20px 10px; }
+      .pricing, .getapp, .fineprint { padding-left: 20px; padding-right: 20px; }
+      .step { padding: 18px 18px; gap: 14px; }
+      .tab { padding: 10px 18px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">TEAM<span>THRIVE</span></a>
+  <div class="nav-links">
+    <a href="how-it-works.html" class="active">How It Works</a>
+    <a href="for-organizations.html">For Organizations</a>
+    <a href="for-coaches.html">For Coaches</a>
+    <a href="for-parents.html">For Parents</a>
+    <a href="for-athletes.html">For Athletes</a>
+    <a href="about.html">About Us</a>
+    <a href="index.html#app-screens" class="nav-cta">Download Now</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <p class="page-label">How It Works</p>
+  <h1 class="page-title">Clubs set it up. <span>Everyone follows along.</span></h1>
+  <p class="page-sub">Clubs and coaches build the team. Parents and athletes join and keep up. Pick your role to see the steps.</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Choose your role">
+  <button class="tab" role="tab" id="tab-clubs"    aria-controls="p-clubs"    aria-selected="true">Clubs</button>
+  <button class="tab" role="tab" id="tab-coaches"  aria-controls="p-coaches"  aria-selected="false">Coaches</button>
+  <button class="tab" role="tab" id="tab-parents"  aria-controls="p-parents"  aria-selected="false">Parents</button>
+  <button class="tab" role="tab" id="tab-athletes" aria-controls="p-athletes" aria-selected="false">Athletes</button>
+</div>
+
+<div class="panels">
+
+  <section class="panel" id="p-clubs" role="tabpanel" aria-labelledby="tab-clubs">
+    <div class="panel-head">
+      <h2 class="panel-title">For clubs</h2>
+      <span class="panel-tag">Free</span>
+    </div>
+    <p class="panel-note">Team Thrive is free for clubs, leagues, schools and other organizations.</p>
+    <ol class="steps">
+      <li class="step"><div class="step-num">1</div><div>
+        <div class="step-name">Add your people</div>
+        <div class="step-desc">Add athletes and staff, or import a roster you already have.</div></div></li>
+      <li class="step"><div class="step-num">2</div><div>
+        <div class="step-name">See every team in one place</div>
+        <div class="step-desc">The club overview shows your teams, coaches and members. Switch between teams when you need the details.</div></div></li>
+      <li class="step"><div class="step-num">3</div><div>
+        <div class="step-name">Track dues</div>
+        <div class="step-desc">See who has paid and who hasn't, and send reminders.</div></div></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-coaches" role="tabpanel" aria-labelledby="tab-coaches" hidden>
+    <div class="panel-head">
+      <h2 class="panel-title">For coaches</h2>
+      <span class="panel-tag">Free</span>
+    </div>
+    <p class="panel-note">Team Thrive is free for coaches, Coach AI included.</p>
+    <ol class="steps">
+      <li class="step"><div class="step-num">1</div><div>
+        <div class="step-name">Build your roster</div>
+        <div class="step-desc">Add athletes, or import them from another team.</div></div></li>
+      <li class="step"><div class="step-num">2</div><div>
+        <div class="step-name">Schedule practices, games and tournaments</div>
+        <div class="step-desc">Set the time and location and add notes. Athletes and parents are notified.</div></div></li>
+      <li class="step"><div class="step-num">3</div><div>
+        <div class="step-name">Message the team</div>
+        <div class="step-desc">Write to everyone or to one person, share videos and playbooks, and see who has read your message.</div></div></li>
+      <li class="step"><div class="step-num">4</div><div>
+        <div class="step-name">Track attendance</div>
+        <div class="step-desc">Each athlete's profile keeps their attendance history and your notes.</div></div></li>
+      <li class="step"><div class="step-num">5</div><div>
+        <div class="step-name">Review video with Coach AI</div>
+        <div class="step-desc">Coach AI breaks down game or practice video and suggests what to work on. It's free for coaches.</div></div></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-parents" role="tabpanel" aria-labelledby="tab-parents" hidden>
+    <div class="panel-head">
+      <h2 class="panel-title">For parents</h2>
+      <span class="panel-tag">Free &middot; plan optional</span>
+    </div>
+    <p class="panel-note">Children under 13 can't have their own account. A parent runs their profile, or a club or coach does with the parent's documented consent.</p>
+    <ol class="steps">
+      <li class="step"><div class="step-num">1</div><div>
+        <div class="step-name">Join the team</div>
+        <div class="step-desc">Use the invitation link from your team, or scan to join.</div></div></li>
+      <li class="step"><div class="step-num">2</div><div>
+        <div class="step-name">Connect your children</div>
+        <div class="step-desc">Link your children to your account and switch between their teams.</div></div></li>
+      <li class="step"><div class="step-num">3</div><div>
+        <div class="step-name">Check the calendar</div>
+        <div class="step-desc">See your children's events in one view. Open an event for the time, place and coach's notes, then confirm attendance.</div></div></li>
+      <li class="step"><div class="step-num">4</div><div>
+        <div class="step-name">Stay up to date</div>
+        <div class="step-desc">Get coach announcements and alerts when plans change, use parent group chats, and see which team payments are due. A 3% fee is added when you pay for games, competitions and tournaments in the app.</div></div></li>
+      <li class="step"><div class="step-num">5</div><div>
+        <div class="step-name">Add a paid plan if you want one</div>
+        <div class="step-desc">Paid plans include Coach AI video analysis and the athlete journal: $9.99 per month for one child, or $17.99 per month for two or three with Pro.</div></div></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-athletes" role="tabpanel" aria-labelledby="tab-athletes" hidden>
+    <div class="panel-head">
+      <h2 class="panel-title">For athletes 13 and older</h2>
+      <span class="panel-tag">Free &middot; plan optional</span>
+    </div>
+    <p class="panel-note">Athletes under 13 are added by a parent, or by a club or coach with the parent's documented consent.</p>
+    <ol class="steps">
+      <li class="step"><div class="step-num">1</div><div>
+        <div class="step-name">Get a parent's consent</div>
+        <div class="step-desc">Athletes 13 and older can have their own profile once a parent consents. Read about <a href="parental-consent.html">parental consent</a>.</div></div></li>
+      <li class="step"><div class="step-num">2</div><div>
+        <div class="step-name">Build your profile</div>
+        <div class="step-desc">Add your position, stats and highlights.</div></div></li>
+      <li class="step"><div class="step-num">3</div><div>
+        <div class="step-name">Follow your schedule</div>
+        <div class="step-desc">Practices, games and tournaments are in one calendar, with reminders. Confirm whether you'll be there.</div></div></li>
+      <li class="step"><div class="step-num">4</div><div>
+        <div class="step-name">Talk with your team</div>
+        <div class="step-desc">Use team chat with your teammates and coaches.</div></div></li>
+      <li class="step"><div class="step-num">5</div><div>
+        <div class="step-name">Review your video with Coach AI</div>
+        <div class="step-desc">With a paid plan, open Coach AI and add a game or practice video. It breaks down the video and suggests what to work on. You also get an athlete journal.</div></div></li>
+    </ol>
+  </section>
+
+</div>
+
+<section class="pricing">
+  <p class="sec-label">What it costs</p>
+  <h2 class="sec-title">Free to start, whoever you are.</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-for">Clubs &amp; coaches</div>
+      <div class="price-fig">$0</div>
+      <div class="price-unit">Free, always</div>
+      <p class="price-body">Free for clubs, leagues, schools and other organizations, and free for coaches. Coach AI video review is included for coaches at no cost.</p>
+    </div>
+    <div class="price-card">
+      <div class="price-for">Event payments</div>
+      <div class="price-fig">3%</div>
+      <div class="price-unit">Paid by the family, not the club</div>
+      <p class="price-body">Added when a family pays for games, competitions and tournaments in the app. On a $100 tournament fee the family pays $103 and the club receives the full $100.</p>
+    </div>
+    <div class="price-card">
+      <div class="price-for">Parent plans</div>
+      <div class="price-fig">$9.99</div>
+      <div class="price-unit">per month, one child</div>
+      <p class="price-body">$17.99 per month with Pro for two or three children. Paid plans add Coach AI video analysis and the athlete journal. Everything else stays free.</p>
+    </div>
+  </div>
+</section>
+
+<section class="getapp">
+  <p class="sec-label">Get the app</p>
+  <h2 class="sec-title">Start with your team today.</h2>
+  <div class="store-row">
+    <a class="store-btn" href="https://apps.apple.com/us/app/team-thrive/id6762251288" target="_blank" rel="noopener">Get it for iPhone</a>
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.teamthrive.app" target="_blank" rel="noopener">Get it for Android</a>
+  </div>
+</section>
+
+<p class="fineprint">
+  iPhone requires iOS 15.1 or later. Children under 13 cannot have their own account; a parent runs their profile, or a club or coach does with the parent's documented consent.
+  Questions about cost or plans? <a href="contact.html">Get in touch</a>.
+</p>
+
+<footer>
+  <a href="terms-of-service.html">Terms of Service</a> &nbsp;·&nbsp;
+  <a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="parental-consent.html">Parental Consent</a> &nbsp;·&nbsp;
+  <a href="contact.html">Contact Us</a><br><br>
+  © 2026 Team Thrive LLC. All rights reserved.
+</footer>
+
+<script>
+  /* The tabs keep the page to one screen of steps instead of four
+     stacked lists, which is how the roles were laid out originally. */
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        select(t);
+        if (history.replaceState) history.replaceState(null, '', '#' + t.id.replace('tab-', ''));
+      });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var next = tabs[(i + d + tabs.length) % tabs.length];
+        next.focus(); select(next);
+      });
+    });
+    /* /how-it-works.html#parents opens on that role */
+    var want = document.getElementById('tab-' + (location.hash || '').slice(1));
+    if (want) select(want);
+  })();
+</script>
+
+</body>
+</html>

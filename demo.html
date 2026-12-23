@@ -27,10 +27,12 @@
 
     .nav{ position:sticky; top:0; z-index:100; padding:18px 40px; display:flex; align-items:center; justify-content:space-between;
           background:rgba(11,11,13,.92); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,.08); }
-    .nav-logo{ font-family:'Clash Display',sans-serif; font-size:20px; font-weight:700; color:#fff; text-decoration:none; }
+    .nav-logo{ font-family:'Clash Display',sans-serif; font-size:20px; font-weight:700; color:#fff; text-decoration:none; white-space:nowrap; }
     .nav-logo span{ color:var(--green); }
-    .nav-links{ display:flex; gap:6px; align-items:center; }
-    .nav-links a{ font-size:13px; color:rgba(255,255,255,.58); text-decoration:none; padding:7px 14px; border-radius:8px; transition:color .2s, background .2s; }
+    .nav-links{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; align-items:center; }
+    @media (max-width: 1120px) { .nav-links a { font-size:12.5px; padding:7px 10px; } }
+    @media (max-width: 1000px) { .nav { padding:18px 22px; } .nav-links { gap:1px; } .nav-links a { font-size:12px; padding:6px 7px; } }
+    .nav-links a{ white-space:nowrap; font-size:13px; color:rgba(255,255,255,.58); text-decoration:none; padding:7px 14px; border-radius:8px; transition:color .2s, background .2s; }
     .nav-links a:hover{ color:#fff; background:rgba(255,255,255,.07); }
     .nav-cta{ background:var(--green); color:#06201E !important; font-weight:600; border-radius:100px !important; padding:8px 18px !important; }
     .nav-cta:hover{ background:var(--green) !important; opacity:.9; }
@@ -107,6 +109,7 @@
 <nav class="nav">
   <a href="index.html" class="nav-logo">TEAM<span>THRIVE</span></a>
   <div class="nav-links">
+    <a href="how-it-works.html">How It Works</a>
     <a href="for-organizations.html">For Organizations</a>
     <a href="for-coaches.html">For Coaches</a>
     <a href="for-parents.html">For Parents</a>
