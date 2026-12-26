@@ -6,15 +6,18 @@ import { MAX_QUESTION, tidy, redact, problem, readReply, pack, unpack, limiter }
 
 export const config = { maxDuration: 30 };
 
-/* Locked until testing is finished: only a caller holding the test code gets in. */
+/* Locked until testing is finished: only a caller holding a test code gets in.
+   These are fingerprints of the codes, so they're safe to publish. */
 const LIVE = false;
 const TEST_HASH = '11cac70ac1be2f3046c5cba713339423d6c08e4bb175bd8af48c66c3414e1f21';
+/* For the private preview link. Follows the same limits as any visitor. */
+const PREVIEW_HASH = 'a0a3526612fbd497b5a938d5bf3893265256486a3cf3044f25c090c40c121593';
 const ORIGINS = ['https://www.teamthrive.com', 'https://teamthrive.com'];
 
-function hasTestCode(req) {
+function hasCode(req, hash) {
   const code = req.headers['x-ask-test'];
   if (typeof code !== 'string') return false;
-  return timingSafeEqual(createHash('sha256').update(code).digest(), Buffer.from(TEST_HASH, 'hex'));
+  return timingSafeEqual(createHash('sha256').update(code).digest(), Buffer.from(hash, 'hex'));
 }
 
 export function makeHandler({ client, secret, live = LIVE, allow = limiter(), now = Date.now }) {
@@ -24,8 +27,8 @@ export function makeHandler({ client, secret, live = LIVE, allow = limiter(), no
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.status(status).json(body);
     };
-    const tester = hasTestCode(req);
-    if (!live && !tester) return send(404, { error: 'not_found' });
+    const tester = hasCode(req, TEST_HASH);
+    if (!live && !tester && !hasCode(req, PREVIEW_HASH)) return send(404, { error: 'not_found' });
     if (req.method !== 'POST') return send(405, { error: 'method' });
     if (!ORIGINS.includes(req.headers.origin)) return send(403, { error: 'origin' });
     if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return send(415, { error: 'type' });

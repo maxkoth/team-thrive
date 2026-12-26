@@ -8,6 +8,16 @@
 
   var AI = false;
 
+  /* A private preview link (#ask-preview=code) turns AI on for that tab only.
+     The server checks the code, so a made-up one does nothing. */
+  var code = null;
+  try {
+    var m = location.hash.match(/^#ask-preview=([a-f0-9]{32,64})$/);
+    if (m) { sessionStorage.setItem('ttAskPreview', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+    code = sessionStorage.getItem('ttAskPreview');
+  } catch (e) { /* storage is off: stay on written answers */ }
+  if (code) AI = true;
+
   var IOS = 'https://apps.apple.com/us/app/team-thrive/id6762251288';
   var ANDROID = 'https://play.google.com/store/apps/details?id=com.teamthrive.app';
   var HOW = ['How it works', 'how-it-works.html'];
@@ -171,7 +181,7 @@
   open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'tt-ask-panel');
   var panel = el('div', 'p'); panel.id = 'tt-ask-panel'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'tt-ask-title');
-  var head = el('div', 'h'), title = el('h2', '', 'Ask Team Thrive'); title.id = 'tt-ask-title';
+  var head = el('div', 'h'), title = el('h2', '', code ? 'Ask Team Thrive (preview)' : 'Ask Team Thrive'); title.id = 'tt-ask-title';
   var close = el('button', 'x'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
   close.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
   head.appendChild(title); head.appendChild(close);
@@ -227,7 +237,7 @@
     var wait = el('div', 'b w', 'Looking that up…'); log.appendChild(wait); top();
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
     fetch('/api/ask', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+      method: 'POST', headers: code ? { 'Content-Type': 'application/json', 'X-Ask-Test': code } : { 'Content-Type': 'application/json' }, credentials: 'omit',
       body: JSON.stringify({ q: text, state: state }), signal: stop.signal
     }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
       if (typeof r.answer !== 'string') throw 0;
@@ -236,7 +246,11 @@
       var l = (r.links || []).filter(function (x) { return Object.prototype.hasOwnProperty.call(LINKS, x); }).map(function (x) { return LINKS[x]; });
       if (l.length) links(l);
       if (r.outcome !== 'answered') chips(START);
-    }).catch(function () { wait.remove(); answer(text, find(text)); }).then(function () {
+    }).catch(function () {
+      wait.remove();
+      if (code) log.appendChild(el('div', 'b w', 'Preview: the AI didn’t reply, so this is the written backup answer.'));
+      answer(text, find(text));
+    }).then(function () {
       clearTimeout(timer); busy = false; send.disabled = false; top();
     });
     return true;
@@ -260,5 +274,6 @@
     var v = input.value.trim(); if (!v) return;
     if (ask(v)) input.value = '';
   });
+  if (code) show();
   root.ttFind = function (t) { var r = find(t); return r && r.id; };
 })();
