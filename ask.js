@@ -50,7 +50,7 @@
       a: 'Both paid plans include Coach AI video analysis and the athlete journal.\n\n$9.99 per month covers one child. Pro is $17.99 per month and covers two or three children.',
       n: ['cancel', 'ai', 'fee'] },
     { id: 'cancel', q: 'Can I cancel anytime?',
-      k: ['cancel', 'cancelling', 'canceling', 'cancellation', 'refund', 'refunds', 'refunded', 'money back', 'renew', 'renews', 'auto renew', 'stop my plan', 'stop paying', 'end my subscription', 'unsubscribe'],
+      k: ['cancel', 'cancel my', 'cancel the', 'cancelling', 'canceling', 'cancellation', 'refund', 'refunds', 'refunded', 'money back', 'renew', 'renews', 'auto renew', 'stop my plan', 'stop paying', 'end my subscription', 'unsubscribe'],
       a: 'Yes. Cancel in the app or in your app store settings, and your plan runs to the end of the billing period.\n\nPlans renew automatically until you cancel. The current period isn’t refunded, except where the law or app store policy requires it.',
       l: [['Terms of Service', 'terms-of-service.html']], n: ['plans', 'cost'] },
     { id: 'clubs', q: 'How does it work for clubs?',
@@ -106,13 +106,31 @@
       a: 'Our Privacy Policy explains what we collect and how it’s used, and Parental Consent covers children. If you still have a question after reading them, send us a note.',
       l: [['Privacy policy', 'privacy-policy.html'], ['Parental consent', 'parental-consent.html'], CONTACT], n: ['under13'] },
     { id: 'talk', q: 'Can I talk to someone?',
-      k: ['talk to someone', 'talk to a person', 'human', 'real person', 'contact', 'contact us', 'email you', 'customer support', 'get support', 'need support', 'need help', 'help me', 'demo', 'call', 'speak to', 'problem', 'not working', 'bug', 'broken', 'customer service', 'partner', 'partnership'],
+      k: ['talk to someone', 'talk to a person', 'human', 'real person', 'contact', 'contact us', 'email you', 'customer support', 'get support', 'need support', 'demo', 'call', 'speak to', 'problem', 'not working', 'bug', 'broken', 'customer service', 'partner', 'partnership'],
       a: 'Yes. Send us a note on the contact page and someone from Team Thrive will read it.',
       l: [CONTACT], n: ['what', 'cost'] }
   ];
   var START = ['what', 'cost', 'clubs', 'parents', 'app'];
   var byId = {};
   QA.forEach(function (x) { byId[x.id] = x; });
+
+  /* Everyday chat. Only used when the message isn't also a real question. */
+  var TALK = [
+    { id: 'bot', r: /^(so |wait |hey |hi )*(are you|is this|am i talking to|r u) (a |an )?(real|human|person|bot|robot|ai|chatbot|machine|someone)/, a: 'I’m an automated assistant, not a person. I can answer questions about Team Thrive, and the contact page reaches someone on the team.', l: [CONTACT] },
+    { id: 'name', r: /^(who are you|what are you|what is your name|do you have a name)/, a: 'I’m the Team Thrive assistant. I can tell you what the app does, what it costs and how to get started.', c: 1 },
+    { id: 'howareyou', r: /^((hi|hey|hello|yo) )*(there )?(how are you|how are u|how r u|how is it going|how are things|how is your day|how do you do|what is up|whats up|sup|wassup)( doing| today| going)*$/, a: 'Doing well, thanks for asking! What would you like to know about Team Thrive?', c: 1 },
+    { id: 'can', r: /^((hi|hey|hello) )?(what can (you|i) (do|ask|help with)|how can you help|can you help|(i need )?help|i have (a|some) questions?|can i ask (you )?(a question|something))( me| you| me out| please)*$/, a: 'Sure! I can help with what Team Thrive does, what it costs, joining a team, and how it works for clubs, coaches, parents and athletes.', c: 1 },
+    { id: 'sorry', late: 1, r: /(not helpful|didnt help|doesnt help|not what i asked|thats wrong|you are wrong|youre wrong|useless|you suck|this sucks|dumb|stupid|bad answer|i dont understand|im confused|confusing)/, a: 'Sorry about that. Try asking another way, or send us a note and someone from Team Thrive will read it.', l: [CONTACT], c: 1 },
+    { id: 'hello', r: /^(hi+|hey+|hello+|helo|hiya|howdy|yo|hola|greetings|good (morning|afternoon|evening|day)|morning|afternoon|evening|happy (new year|holidays)|merry christmas)( (there|all|everyone|guys|team|thrive|team thrive|again|you|to you))*$/, a: 'Hi there! What would you like to know about Team Thrive?', c: 1 },
+    { id: 'thanks', r: /^(ok |okay |great |cool |perfect |awesome |got it |no )*(thanks+|thank you|thank u|thx|ty|tysm|appreciate it|much appreciated)( (so much|a lot|very much|for (the|your) help|again|you|bye))*$/, a: 'You’re welcome! Ask me anything else about Team Thrive.' },
+    { id: 'bye', r: /^(ok |okay |thanks )*(bye+|goodbye|bye bye|see you|see ya|later|good night|goodnight|have a (good|great|nice) (day|one|night|weekend))( later| you too)*$/, a: 'Bye! Come back anytime you have a question.' },
+    { id: 'ok', r: /^(ok+|okay|k|cool|great|nice|awesome|perfect|got it|sounds good|good|good to know|alright|sure|yes|yeah|yep|no|nope|nah|lol|haha+|wow|interesting|test|testing)( (ok|cool|great|then|good|got it|nice))*$/, a: 'Got it. Anything else you’d like to know?', c: 1 }
+  ];
+  function chat(text) {
+    var t = clean(text).trim();
+    for (var i = 0; i < TALK.length; i++) if (TALK[i].r.test(t)) return TALK[i];
+    return null;
+  }
 
   function clean(s) {
     return ' ' + s.toLowerCase().replace(/[’']/g, '').replace(/team\s*thrive/g, 'team thrive').replace(/\b(what|who|where|how)s\b/g, '$1 is')
@@ -122,6 +140,8 @@
 
   /* Longer phrases beat single words; a miss returns null rather than a guess. */
   function find(text) {
+    var small = chat(text);
+    if (small && !small.late) return small;
     var t = clean(text), best = null, top = 0;
     var age = t.match(/ (\d{1,2}) (?:year|yr|yo)/) || t.match(/ (?:is|am|im|age|aged) (\d{1,2}) /);
     if (age && +age[1] < 13) return byId.under13;
@@ -134,7 +154,7 @@
       });
       if (s > top) { top = s; best = x; }
     });
-    return best;
+    return best || small;
   }
 
   var css = '' +
@@ -219,7 +239,7 @@
     if (hit) {
       log.appendChild(el('div', 'b', hit.a));
       if (hit.l) links(hit.l);
-      chips(hit.n);
+      if (hit.n) chips(hit.n); else if (hit.c) chips(START);
     } else {
       log.appendChild(el('div', 'b', 'I don’t have an answer for that one. Send us a note and someone from Team Thrive will read it, or try one of these.'));
       links([CONTACT]);
@@ -230,6 +250,9 @@
     if (busy) return false;
     var mine = el('div', 'u', text); log.appendChild(mine);
     function top() { log.scrollTop = mine.offsetTop - log.offsetTop - 14; }
+    /* Hellos and thanks don't need the AI. */
+    var quick = AI && !hit && chat(text);
+    if (quick && /^(hello|thanks|bye)$/.test(quick.id)) hit = quick;
     if (hit || !AI) { answer(text, hit || find(text)); top(); return true; }
 
     busy = true; send.disabled = true;
