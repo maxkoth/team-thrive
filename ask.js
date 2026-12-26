@@ -1,14 +1,24 @@
 /* Ask Team Thrive: instant answers to common questions.
-   Every answer comes from the How It Works and Pricing & FAQ pages.
-   Runs entirely in the browser. Nothing a visitor types is sent or saved. */
+   The suggested questions use written answers from the How It Works and Pricing & FAQ pages.
+   With AI off, typed questions are matched to those answers in the browser and nothing is sent.
+   With AI on, typed questions go to /api/ask, and the written answers are the backup. */
 (function () {
   if (window.__ttAsk) return;
   window.__ttAsk = true;
+
+  var AI = false;
 
   var IOS = 'https://apps.apple.com/us/app/team-thrive/id6762251288';
   var ANDROID = 'https://play.google.com/store/apps/details?id=com.teamthrive.app';
   var HOW = ['How it works', 'how-it-works.html'];
   var CONTACT = ['Contact us', 'contact.html'];
+  var LINKS = {
+    'how-it-works': HOW, contact: CONTACT, iphone: ['Get it for iPhone', IOS], android: ['Get it for Android', ANDROID],
+    organizations: ['For organizations', 'for-organizations.html'], coaches: ['For coaches', 'for-coaches.html'],
+    parents: ['For parents', 'for-parents.html'], athletes: ['For athletes', 'for-athletes.html'],
+    'parental-consent': ['Parental consent', 'parental-consent.html'], privacy: ['Privacy policy', 'privacy-policy.html'],
+    terms: ['Terms of Service', 'terms-of-service.html'], about: ['About us', 'about.html']
+  };
   var APPS = [['Get it for iPhone', IOS], ['Get it for Android', ANDROID]];
 
   /* k: words and phrases that point to the answer. Phrases count for more. */
@@ -142,6 +152,9 @@
   '#tt-ask input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #5A5A62;border-radius:10px;background:#0B0B0D;color:#fff;font-size:16px}' +
   '#tt-ask input::placeholder{color:#A5A5AD;opacity:1}' +
   '#tt-ask .s{height:46px;padding:0 18px;border:0;border-radius:10px;background:#22D3C5;color:#06201E;font-size:16px;font-weight:600}' +
+  '#tt-ask .n{padding:0 14px 12px;color:#A5A5AD;font-size:13px;line-height:1.4;flex:none}' +
+  '#tt-ask .w{color:#A5A5AD}' +
+  '#tt-ask .s:disabled{opacity:.6;cursor:default}' +
   '@media(max-width:480px){#tt-ask{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}#tt-ask .p{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;height:min(600px,calc(100dvh - 90px))}}' +
   '@media print{#tt-ask{display:none}}';
 
@@ -169,6 +182,7 @@
   input.setAttribute('aria-label', 'Type a question'); send.type = 'submit';
   form.appendChild(input); form.appendChild(send);
   panel.appendChild(head); panel.appendChild(log); panel.appendChild(form);
+  if (AI) panel.appendChild(el('p', 'n', 'Answers are written by AI and can be wrong. Please don’t share names or personal details.'));
   root.appendChild(open); root.appendChild(panel); document.body.appendChild(root);
 
   function chips(ids) {
@@ -190,9 +204,8 @@
     });
     log.appendChild(d);
   }
-  function ask(text, hit) {
-    var mine = el('div', 'u', text); log.appendChild(mine);
-    hit = hit || find(text);
+  var state = null, busy = false;
+  function answer(text, hit) {
     if (hit) {
       log.appendChild(el('div', 'b', hit.a));
       if (hit.l) links(hit.l);
@@ -202,7 +215,31 @@
       links([CONTACT]);
       chips(START);
     }
-    log.scrollTop = mine.offsetTop - log.offsetTop - 14;
+  }
+  function ask(text, hit) {
+    if (busy) return false;
+    var mine = el('div', 'u', text); log.appendChild(mine);
+    function top() { log.scrollTop = mine.offsetTop - log.offsetTop - 14; }
+    if (hit || !AI) { answer(text, hit || find(text)); top(); return true; }
+
+    busy = true; send.disabled = true;
+    var old = log.querySelector('.c'); if (old) old.remove();
+    var wait = el('div', 'b w', 'Looking that up…'); log.appendChild(wait); top();
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
+    fetch('/api/ask', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+      body: JSON.stringify({ q: text, state: state }), signal: stop.signal
+    }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
+      if (typeof r.answer !== 'string') throw 0;
+      state = r.state; wait.remove();
+      log.appendChild(el('div', 'b', r.answer));
+      var l = (r.links || []).filter(function (x) { return Object.prototype.hasOwnProperty.call(LINKS, x); }).map(function (x) { return LINKS[x]; });
+      if (l.length) links(l);
+      if (r.outcome !== 'answered') chips(START);
+    }).catch(function () { wait.remove(); answer(text, find(text)); }).then(function () {
+      clearTimeout(timer); busy = false; send.disabled = false; top();
+    });
+    return true;
   }
   function show() {
     panel.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
@@ -221,7 +258,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = input.value.trim(); if (!v) return;
-    input.value = ''; ask(v);
+    if (ask(v)) input.value = '';
   });
   root.ttFind = function (t) { var r = find(t); return r && r.id; };
 })();
