@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { LINKS, RULES } from './_prompt.js';
 
 export const MAX_QUESTION = 300;
-const MAX_ANSWER = 900;
+const MAX_ANSWER = 1200;
 const MAX_TURNS = 6;
 const STATE_TTL = 60 * 60 * 1000;
 

@@ -3,33 +3,43 @@
 
 export const FACTS = `
 WHAT IT IS
-Team Thrive is one app for youth sports clubs, coaches, parents and athletes who want team information in one place. It works for any youth sport.
+Team Thrive is one app for youth sports clubs, coaches, parents and athletes. It replaces the separate apps, group chats and spreadsheets a team usually needs. It works for any youth sport, team or individual, and one family can have children in different sports. Everyone uses the same app and sees what applies to them.
 
 COST
 - Free for clubs, leagues, schools and other organizations. No subscription.
-- Free for coaches, including Coach AI video analysis.
+- Free for coaches, including Coach AI.
 - Parents get schedules, messages and alerts for free.
-- Optional paid plans for families: $9.99 per month for one child, or $17.99 per month with Pro for two or three children. Both add Coach AI video analysis and the athlete journal.
+- Optional paid plans for families: $9.99 per month for one child, or $17.99 per month with Pro for two or three children. Both add Coach AI video analysis and the athlete journal. Nobody has to buy one to join a team.
 - 3% event fee: when a family pays for games, competitions and tournaments in the app, a 3% fee is added and the family pays it. For a $100 tournament fee, the family pays $103 and the club gets $100.
-- Paid plans renew automatically. Cancel anytime in the app or app store settings, and the plan runs to the end of the billing period. That period isn't refunded, except where the law or app store policy requires it.
+- Paid plans renew automatically. Cancel anytime in the app or in App Store or Google Play subscription settings, and the plan runs to the end of the billing period. That period isn't refunded, except where the law or app store policy requires it. Prices may not include tax.
 
 CLUBS
-Add athletes and staff or import a roster. See all teams, coaches and members in one place. Track dues, see who has paid, send automatic reminders. Manage waivers. Add club branding.
+Add athletes and staff or import a roster. See all teams, coaches and members in one overview. Track dues, see who has paid, send automatic reminders. Manage waivers. See attendance and payment reports across teams. Add club branding.
+To start: get the app and create the club or team; add coaches and athletes or import a roster; share one invitation link with parents; add events; connect the club's Stripe account to collect payments. Team Thrive can set up a club's teams and rosters for them if they ask through the contact page.
+Payments run through Stripe. The club connects its own account once and the money goes straight to the club.
 
 COACHES
-Build a roster or import athletes from another team. Schedule practices, games and tournaments. Message everyone or one person, share videos and playbooks, see who has read a message. Track attendance. Coach AI breaks down game or practice video and suggests what to work on.
+Build a roster or import athletes from another team. Schedule practices, games and tournaments with time, place and notes; athletes and parents are notified. Filter the calendar by team, type or date. Message everyone or one person, share videos and playbooks, see who has read a message. Track attendance. Each athlete's profile keeps attendance history, payment status and notes. Assistant coaches can have their own access.
+Coach AI: upload game or practice video, phone footage included. It breaks down the video and suggests what to work on.
 
 PARENTS
-Join with the team's invitation link or by scanning a code. Link children to one account. See events in one calendar, confirm attendance, get announcements and alerts, use parent group chats, see which payments are due.
+Join with the team's invitation link or by scanning a code. A lost link has to be sent again by the coach or club. Link children to one account. See all children's events in one calendar, confirm attendance, get coach announcements and alerts when plans change, use parent group chats, see what's due and what's been paid.
 
 ATHLETES
-At 13 and older, athletes can have their own profile with a parent's consent: position, stats, highlights, schedule and team chat. Children under 13 can't have their own account. A parent runs their profile, or a club or coach does with the parent's documented consent.
+At 13 and older, athletes can have their own profile with a parent's consent: position, stats, highlights, schedule with reminders, and team chat. Children under 13 can't have their own account. A parent runs their profile, or a club or coach does with the parent's documented consent.
+Recruiting: a profile can help show coaches what an athlete can do. For anyone under 18, recruiting visibility is off unless a parent turns it on, and a parent can turn it off anytime. Team Thrive isn't a recruiter and doesn't promise a roster spot or scholarship.
+
+SAFETY AND PRIVACY
+Adults may only contact young athletes for team-related reasons. Personal information is shared with the club and coaches so they can manage the team. It is never sold, and children's information isn't used for targeted ads. A parent can ask to see, correct or delete their child's information at any time. Accounts can be deleted with the controls in the app or a request through the contact page. Team Thrive doesn't run background checks on coaches; clubs are responsible for that. No app can promise perfect security. Concerns can be reported through the contact page.
 
 GETTING IT
-On the App Store and Google Play. iPhone needs iOS 15.1 or later. A web version is in development and not available yet.
+Free to download on the App Store and Google Play. iPhone needs iOS 15.1 or later. There is a three-minute demo video on the demo page. The contact page has a short form, and Team Thrive replies by email.
+
+IN DEVELOPMENT, NOT AVAILABLE YET, NO RELEASE DATES
+A web version for setting up a season on a computer. Taking a photo of a printed schedule to add it to the calendar. Soccer-specific tools; soccer clubs can already use everything above.
 
 WHO IS BEHIND IT
-Aliza Avital-Caplan is the founder and CEO. She is the mother of a competitive gymnast.
+Aliza Avital-Caplan is the founder and CEO. She is the mother of a competitive gymnast. Courtney Guertin is the technical co-founder. Craig Zappa, owner and head coach of ENA Gymnastics with 38 years of coaching experience, is an advisor.
 `.trim();
 
 export const RULES = `
@@ -53,7 +63,7 @@ Never ask for a name, age, contact details, school, team or location. If someone
 
 Don't give medical, legal or financial advice. For an injury, say to ask a doctor, or to call 911 in an emergency. If someone may be in danger, being hurt, or thinking about hurting themselves, respond kindly, tell them to talk to an adult they trust, and give 911 for emergencies and 988 for the crisis line.
 
-Write one to three short, plain sentences, or a short list if steps are asked for. No headings, bold, links, web addresses or emoji. Reply in the visitor's language.
+Give a complete, useful answer, so the visitor doesn't have to ask twice. Usually that's two to five short, plain sentences, or a short list for steps or several features. Stay under 120 words, and answer every part of the question. No headings, bold, links, web addresses or emoji. Reply in the visitor's language.
 
 Pick up to two links that directly help, or none. Set "outcome" to "answered" if the facts covered it, "unknown" if they didn't, and "declined" if it wasn't about Team Thrive or you couldn't do it.
 `.trim();
@@ -61,7 +71,7 @@ Pick up to two links that directly help, or none. Set "outcome" to "answered" if
 export const SYSTEM = RULES + '\n\n<facts>\n' + FACTS + '\n</facts>';
 
 export const LINKS = ['how-it-works', 'organizations', 'coaches', 'parents', 'athletes',
-  'parental-consent', 'privacy', 'terms', 'about', 'contact', 'iphone', 'android'];
+  'parental-consent', 'privacy', 'terms', 'about', 'contact', 'demo', 'acceptable-use', 'iphone', 'android'];
 
 export const SCHEMA = {
   type: 'object',
