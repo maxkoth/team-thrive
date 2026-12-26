@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Team Thrive — The Roadmap</title>
 <meta name="robots" content="noindex" />
-<meta name="description" content="Team Thrive product roadmap — Phase 1, Phase 2 and Phase 3." />
+<meta name="description" content="Team Thrive product roadmap: what is live today, what is new, and what comes next." />
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -205,8 +205,8 @@
       break-after:page; page-break-after:always;
     }
     .slide:last-child{ break-after:auto; page-break-after:auto; }
-    .slide::before{ width:1000px; height:1000px; top:50%; }
-    .cover::before{ width:1150px; height:1150px; }
+    /* PDF viewers draw the glow with visible bands */
+    .slide::before{ display:none; }
     /* the sign-off the carousel and the video title cards both carry */
     .slide::after{
       content:'teamthrive.com'; position:absolute; bottom:38px; left:84px;
@@ -251,7 +251,7 @@
   <img src="team/tt-mark.png" alt="" onerror="this.style.display='none'" />
   <span>TEAM<i>THRIVE</i></span>
 </div>
-<div class="counter"><span id="cur">1</span> / <span id="tot">11</span></div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">14</span></div>
 
 <div class="deck" id="deck">
 
@@ -294,36 +294,36 @@
     </div>
   </section>
 
-  <!-- 3 phases overview -->
+  <!-- phases overview -->
   <section class="slide">
     <div class="inner">
       <span class="eyebrow">The plan</span>
-      <h2>Now. Next. <span>Beyond.</span></h2>
+      <h2>Live. New. <span>Next.</span></h2>
       <div class="phases">
         <div class="phase now">
-          <span class="pill">Phase 1 · Live</span>
+          <span class="pill">Live</span>
           <h4>Run your club</h4>
-          <p>Teams, rosters, scheduling, messaging, payments and athlete profiles — available today.</p>
+          <p>Teams, rosters, scheduling, messaging, payments and athlete profiles.</p>
+        </div>
+        <div class="phase now">
+          <span class="pill">New · Live</span>
+          <h4>Clubs, athletes and AI</h4>
+          <p>A club layer above your teams, athlete access at 13+, Athlete Journey, coach notes and AI video analysis.</p>
         </div>
         <div class="phase">
-          <span class="pill out">Phase 2 · Next</span>
-          <h4>Built for clubs</h4>
-          <p>Multi-team club tools, easier invites, athlete access at 13+, and a refreshed design.</p>
-        </div>
-        <div class="phase">
-          <span class="pill out">Phase 3 · Building</span>
-          <h4>The athlete journey</h4>
-          <p>A lifelong record, coach and parent notes, and AI video feedback.</p>
+          <span class="pill out">Next</span>
+          <h4>Easier to run, richer to keep</h4>
+          <p>A web version, schedules from a photo, soccer tools, and notes that families can share.</p>
         </div>
       </div>
-      <p class="note">Phase 3 is in design now — about 8 to 10 weeks of build once it starts.</p>
+      <p class="note">Everything marked live is in the app now, on iPhone and Android.</p>
     </div>
   </section>
 
   <!-- 4 phase 1 -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 1 · Live today</span>
+      <span class="eyebrow">Live today</span>
       <h2>Everything your club<br />runs on, <span>in one app</span></h2>
       <ul class="ticks two">
         <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Teams, rosters and athlete profiles</li>
@@ -339,114 +339,100 @@
     </div>
   </section>
 
-  <!-- 5 phase 2 -->
+  <!-- new: clubs -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 2 · Coming next</span>
+      <span class="eyebrow">New · Live now</span>
       <h2>Built for clubs,<br />not just <span>single teams</span></h2>
       <ul class="ticks two">
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A club layer above your teams</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Move athletes between your teams</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Invite several teams to one event</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> One-tap invites, no adding parents by hand</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Parents can sign up before you invite them</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Athletes 13 and over get their own access</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A responsible-parent role to help the coach</li>
-        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Multi-sport profiles and a refreshed design</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A club layer above your teams</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Join a team instantly with an invitation link</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Athletes 13 and over have their own access</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A responsible-parent role to help the coach</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Club reports sent by email</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="#22D3C5"/><path d="M4.6 8.8l2.6 2.6 5.2-5.6" stroke="#121214" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A quick tour for new coaches and parents</li>
       </ul>
     </div>
   </section>
 
-  <!-- 6 phase 3 intro -->
+  <!-- new: athlete -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 3 · In design</span>
+      <span class="eyebrow">New · Live now</span>
       <h2>The part nobody else<br />is <span>building</span></h2>
       <p class="sub">Every club has admin software. Nobody has a record of the athlete — the ten years between starting at seven and leaving at seventeen.</p>
       <div class="grid g3">
-        <div class="card accent"><h3>Athlete Journey</h3><p>Every team, position, season and milestone in one continuous record that belongs to the athlete.</p></div>
-        <div class="card accent"><h3>Notes &amp; Journal</h3><p>Coach, parent and athlete notes on a profile, each with its own sharing rules.</p></div>
-        <div class="card accent"><h3>AI Video</h3><p>Upload a short clip, get coaching feedback back, and keep it on the athlete's profile.</p></div>
+        <div class="card accent"><h3>Athlete Journey</h3><p>An athlete's history with every team, with statistics for each season.</p></div>
+        <div class="card accent"><h3>Coach notes</h3><p>Coaches can keep notes on each of their athletes.</p></div>
+        <div class="card accent"><h3>AI Video</h3><p>Upload a video, get an AI analysis back, and ask questions about it in the AI chat.</p></div>
       </div>
-      <p class="note">Notes and Journal comes first, then Journey, then AI Video.</p>
     </div>
   </section>
 
-  <!-- 7 journey by role -->
+  <!-- journey -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 3 · Athlete Journey</span>
-      <h2>The same history,<br />seen <span>three ways</span></h2>
+      <span class="eyebrow">Live now · Athlete Journey</span>
+      <h2>One history.<br /><span>Every team.</span></h2>
       <div class="grid g3">
-        <div class="card">
-          <span class="role">Coach</span>
-          <h3>Your team's record</h3>
-          <p>Open any athlete on your team and see their tenure, join date, jersey number, and a season-by-season record — position, attendance, games, trainings and days out injured. You see your own team only.</p>
-        </div>
-        <div class="card">
-          <span class="role">Parent</span>
-          <h3>The whole story</h3>
-          <p>Open your child's profile and see every team they've been on — current and past — then open any team for the season-by-season detail. Parents see the complete record.</p>
-        </div>
-        <div class="card">
-          <span class="role">Athlete · 13+</span>
-          <h3>Their own history</h3>
-          <p>Athletes see their own record across every team they've been part of, with the same detail per team, plus their calendar and settings.</p>
-        </div>
+        <div class="card"><h3>Every team</h3><p>See each team an athlete has been part of, current and past, in one place.</p></div>
+        <div class="card"><h3>Every season</h3><p>Each season has its own statistics, so the years add up to one record.</p></div>
+        <div class="card"><h3>Nothing starts over</h3><p>When an athlete changes teams, their history is still there.</p></div>
       </div>
       <p class="note">The record doesn't end when an athlete leaves your program — it goes with them. That's the point.</p>
     </div>
   </section>
 
-  <!-- 8 notes -->
+  <!-- ai video -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 3 · Notes &amp; Journal</span>
-      <h2>Notes, with<br /><span>clear rules</span></h2>
-      <div class="grid g3">
-        <div class="card">
-          <span class="role">Coach</span>
-          <h3>Write and share</h3>
-          <p>You always see your own notes, and you see athlete or parent notes when they've been shared with your team. You can edit and delete your own.</p>
-        </div>
-        <div class="card">
-          <span class="role">Parent</span>
-          <h3>Nothing hidden</h3>
-          <p>Parents see everything on their child's profile — the coach's notes, the athlete's and their own — and choose, note by note, what the coach can see.</p>
-        </div>
-        <div class="card">
-          <span class="role">Athlete · 13+</span>
-          <h3>Their own journal</h3>
-          <p>Athletes read the coach's and their parent's notes, write their own, and choose per note whether the coach sees it. Their parent always can.</p>
-        </div>
+      <span class="eyebrow">Live now · AI Video</span>
+      <h2>Upload a clip.<br />Get <span>real feedback.</span></h2>
+      <div class="grid g2">
+        <div class="card accent"><h3>How it works</h3><p>Upload a game or practice video. The AI breaks it down and suggests what to work on, and you can ask it questions in a chat. It's free for coaches, and parents get their own AI tab with a paid plan.</p></div>
+        <div class="card"><h3>Where the lines are</h3><p>It's a tool to help with training. The feedback is never presented as verified statistics, and it never replaces the coach.</p></div>
       </div>
-      <p class="note">Nothing on a child's profile is ever hidden from their parent.</p>
+      <p class="note">The AI tab for parents arrived in December 2026.</p>
     </div>
   </section>
 
-  <!-- 9 ai video -->
+  <!-- next -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">Phase 3 · AI Video</span>
-      <h2>Upload a clip.<br />Get <span>real feedback.</span></h2>
-      <div class="grid g2">
-        <div class="card accent">
-          <h3>How it works</h3>
-          <p>A parent uploads a short clip of their athlete — a vault, a routine, a skill. The AI returns coaching feedback on what it sees: approach, technique, execution. The feedback is saved to the athlete's profile and becomes part of their journey.</p>
-        </div>
-        <div class="card">
-          <h3>Where the lines are</h3>
-          <p>Parents upload; athletes can view. Feedback is always labelled developmental — it is never presented as verified statistics, and it never replaces the coach. Athletes under 13 are not part of this.</p>
-        </div>
+      <span class="eyebrow">Coming next</span>
+      <h2>What comes<br /><span>next</span></h2>
+      <ul class="ticks two">
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> A web version, to set up a season on a computer</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Photograph a printed schedule into the calendar</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Soccer-specific tools</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Move athletes between your teams</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Invite several teams to one event</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Parents can sign up before you invite them</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Multi-sport profiles</li>
+        <li><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="8.5" fill="none" stroke="#22D3C5" stroke-width="1.6"/><path d="M5 8.5h7M9.5 6l2.5 2.5L9.5 11" stroke="#22D3C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Shared notes, with clear rules</li>
+      </ul>
+      <p class="note">Not in the app yet, and no release dates yet.</p>
+    </div>
+  </section>
+
+  <!-- notes -->
+  <section class="slide">
+    <div class="inner">
+      <span class="eyebrow">Coming next · Notes &amp; Journal</span>
+      <h2>Notes, with<br /><span>clear rules</span></h2>
+      <div class="grid g3">
+        <div class="card"><span class="role">Coach</span><h3>Write and share</h3><p>Coach notes are in the app today. Next, coaches will also see athlete and parent notes that have been shared with their team.</p></div>
+        <div class="card"><span class="role">Parent</span><h3>Nothing hidden</h3><p>Parents will see everything on their child's profile — the coach's notes, the athlete's and their own — and choose, note by note, what the coach can see.</p></div>
+        <div class="card"><span class="role">Athlete · 13+</span><h3>Their own journal</h3><p>Athletes will read the coach's and their parent's notes, write their own, and choose per note whether the coach sees it. Their parent always can.</p></div>
       </div>
-      <p class="note">We're building a working prototype first, so you can try it on real clips from your own athletes and judge the quality before it goes into the product.</p>
+      <p class="note">The rule we're building to: nothing on a child's profile is hidden from their parent.</p>
     </div>
   </section>
 
   <!-- schools -->
   <section class="slide">
     <div class="inner">
-      <span class="eyebrow">What's coming · the next add-on</span>
+      <span class="eyebrow">Further ahead · Schools</span>
       <h2>You can't see half<br />your athletes' <span>calendar.</span></h2>
       <p class="sub">Plenty of your athletes also compete for their school. You can't see that schedule, so you learn about the clash when they don't turn up.</p>
       <div class="flow">
@@ -471,7 +457,7 @@
         <div class="card"><h3>For the club</h3><p>Rosters, schedules, messages and payments stop living in five different places. Less of the work nobody sees — and you keep the record of every athlete who has come through your program.</p></div>
         <div class="card"><h3>For families</h3><p>One place to know when practice is, what's owed, and how their athlete is progressing. And a record of ten years of work that doesn't disappear when they move on.</p></div>
       </div>
-      <p class="note">Existing coaches won't have to set anything up again when Phase 3 ships — no re-onboarding, no signing in again.</p>
+      <p class="note">New features arrive in the app you already use — existing coaches don't have to set anything up again.</p>
     </div>
   </section>
 
