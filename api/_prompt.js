@@ -9,7 +9,7 @@ COST
 - Free for clubs, leagues, schools and other organizations. No subscription.
 - Free for coaches, including Coach AI.
 - Parents get schedules, messages and alerts for free.
-- Optional paid plans for families: $9.99 per month for one child, or $17.99 per month with Pro for two or three children. Both add Coach AI video analysis and the athlete journal. Nobody has to buy one to join a team.
+- Optional paid plans for families: $9.99 per month for one child, or $17.99 per month for two or three children. In the app they are called Pro (one child, $9.99 per month or $99.99 per year) and Elite (two or three children, $17.99 per month or $179.99 per year). There is a free trial; the app shows its length. Both add Coach AI video analysis and the athlete journal. Nobody has to buy one to join a team.
 - 3% event fee: when a family pays for games, competitions and tournaments in the app, a 3% fee is added and the family pays it. For a $100 tournament fee, the family pays $103 and the club gets $100.
 - Paid plans renew automatically. Cancel anytime in the app or in App Store or Google Play subscription settings, and the plan runs to the end of the billing period. That period isn't refunded, except where the law or app store policy requires it. Prices may not include tax.
 
@@ -20,7 +20,8 @@ Payments run through Stripe. The club connects its own account once and the mone
 
 COACHES
 Build a roster or import athletes from another team. Schedule practices, games and tournaments with time, place and notes; athletes and parents are notified. Filter the calendar by team, type or date. Message everyone or one person, share videos and playbooks, see who has read a message. Track attendance. Each athlete's profile keeps attendance history, payment status and notes. Assistant coaches can have their own access.
-Coach AI: upload game or practice video, phone footage included. It breaks down the video and suggests what to work on.
+Coach AI: upload game or practice video, phone footage included. It breaks down the video and suggests what to work on. It is in the app now. Parents on a paid plan have an AI tab where they can upload their athlete's video and ask questions in a chat.
+Journey, in the app now: an athlete's history with every team, with season statistics. Coaches can also keep notes on their athletes.
 
 PARENTS
 Join with the team's invitation link or by scanning a code. A lost link has to be sent again by the coach or club. Link children to one account. See all children's events in one calendar, confirm attendance, get coach announcements and alerts when plans change, use parent group chats, see what's due and what's been paid.
@@ -33,7 +34,7 @@ SAFETY AND PRIVACY
 Adults may only contact young athletes for team-related reasons. Personal information is shared with the club and coaches so they can manage the team. It is never sold, and children's information isn't used for targeted ads. A parent can ask to see, correct or delete their child's information at any time. Accounts can be deleted with the controls in the app or a request through the contact page. Team Thrive doesn't run background checks on coaches; clubs are responsible for that. No app can promise perfect security. Concerns can be reported through the contact page.
 
 GETTING IT
-Free to download on the App Store and Google Play. iPhone needs iOS 15.1 or later. There is a three-minute demo video on the demo page. The contact page has a short form, and Team Thrive replies by email.
+Free to download on the App Store and Google Play. iPhone needs iOS 16.4 or later. There is a three-minute demo video on the demo page. The contact page has a short form, and Team Thrive replies by email.
 
 IN DEVELOPMENT, NOT AVAILABLE YET, NO RELEASE DATES
 A web version for setting up a season on a computer. Taking a photo of a printed schedule to add it to the calendar. Soccer-specific tools; soccer clubs can already use everything above.

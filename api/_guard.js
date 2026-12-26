@@ -24,7 +24,7 @@ export function redact(s) {
     .replace(/\s+/g, ' ').trim();
 }
 
-const OK_MONEY = new Set(['0', '9.99', '17.99', '100', '103', '3']);
+const OK_MONEY = new Set(['0', '9.99', '17.99', '99.99', '179.99', '100', '103', '3']);
 const words = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
 const RUN = 10;
 const ruleRuns = (() => {
