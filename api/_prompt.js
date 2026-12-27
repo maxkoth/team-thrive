@@ -35,6 +35,13 @@ Adults may only contact young athletes for team-related reasons. Personal inform
 
 GETTING IT
 Free to download on the App Store and Google Play. iPhone needs iOS 16.4 or later. There is a three-minute demo video on the demo page. The contact page has a short form, and Team Thrive replies by email.
+It is a phone app; there is no separate iPad or watch version. The app is about 76 MB on iPhone and is in English only.
+
+MORE DETAILS
+The company is TeamThrive LLC, based in New York. The app came out in May 2026. On the App Store it has 5 out of 5 from only a few ratings so far. It is a real app, listed on both the App Store and Google Play.
+Clubs are free because Team Thrive earns money from the optional family plans and the 3% event fee. There are no other fees.
+Refunds and billing questions for a paid plan go through Apple or Google, because they take the payment. Refunds for a tournament or club fee are up to the club. Full card numbers aren't stored by Team Thrive.
+Families and clubs keep ownership of what they upload. The app doesn't collect precise GPS location. Data is encrypted while it is being sent.
 
 IN DEVELOPMENT, NOT AVAILABLE YET, NO RELEASE DATES
 A web version for setting up a season on a computer. Taking a photo of a printed schedule to add it to the calendar. Soccer-specific tools; soccer clubs can already use everything above.
