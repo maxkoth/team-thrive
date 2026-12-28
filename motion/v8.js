@@ -72,6 +72,10 @@
 
   var idx = 0, drag = 0, settling = false;
 
+  /* The chat scrolls and takes typing on its own; the page stays put. */
+  function inChat(e) { return !!(e.target && e.target.closest && e.target.closest('#tt-ask .p')); }
+  function typing(e) { return !!(e.target && e.target.closest && e.target.closest('input,textarea,select,button,a,video,#tt-ask')); }
+
   /* One source of truth for the step distance. The cells are sized from
      this too, so a panel is always exactly one step tall. */
   var lastVH = 0;
@@ -144,6 +148,7 @@
 
   var releaseT = null;
   window.addEventListener('wheel', function (e) {
+    if (inChat(e)) return;
     var dir = e.deltaY > 0 ? 1 : -1;
     if (canScroll(dir)) return;
     e.preventDefault();
@@ -172,7 +177,7 @@
   var ty = null, dragging = false;
 
   window.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { ty = null; dragging = false; return; }
+    if (e.touches.length !== 1 || inChat(e)) { ty = null; dragging = false; return; }
     ty = e.touches[0].clientY;
     drag = 0;
     dragging = false;
@@ -207,6 +212,7 @@
 
   window.addEventListener('keydown', function (e) {
     var k = e.key;
+    if (typing(e) && (k === ' ' || inChat(e) || /^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName))) return;
     if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { if (!canScroll(1))  { e.preventDefault(); commit(idx + 1); } }
     else if (k === 'ArrowUp' || k === 'PageUp')             { if (!canScroll(-1)) { e.preventDefault(); commit(idx - 1); } }
     else if (k === 'Home') { e.preventDefault(); commit(0); }
@@ -240,6 +246,10 @@
     clearTimeout(resizeT); resizeT = setTimeout(onResize, 250);
   }, { passive: true });
 
+  /* A link such as index.html#waitlist opens on that panel. */
+  var want = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (want && want.closest('.film-cell')) idx = Math.max(0, cells.indexOf(want.closest('.film-cell')));
+  window.scrollTo(0, 0);
   place(0); chrome();
   window.__film = { go: commit, at: function () { return idx; }, count: cells.length,
                     y: function () { return film.style.transform; } };

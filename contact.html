@@ -82,8 +82,8 @@
     }
 
     .card-sub {
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
+      font-size: 17px;
+      color: #C9C9CF;
       margin-bottom: 36px;
       line-height: 1.6;
     }
@@ -92,23 +92,21 @@
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
+      color: #EDEDF0;
       margin-bottom: 8px;
     }
 
     input, textarea {
       width: 100%;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: #0B0B0D;
+      border: 1px solid #5A5A62;
       border-radius: 10px;
       padding: 14px 16px;
       color: #F4F4F5;
       font-family: 'Instrument Sans', sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -117,7 +115,7 @@
       background: rgba(34,211,197,0.04);
     }
     input::placeholder, textarea::placeholder {
-      color: rgba(255,255,255,0.2);
+      color: #8F8F98;
     }
     textarea {
       resize: vertical;
@@ -158,8 +156,8 @@
       margin-bottom: 8px;
     }
     .success-msg p {
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
+      font-size: 17px;
+      color: #C9C9CF;
     }
 
     /* Footer */
@@ -170,6 +168,9 @@
       font-size: 12px;
       color: rgba(255,255,255,0.25);
     }
+
+    /* Nothing sits over the send button on the last step. */
+    body.booking #tt-ask .o { display: none; }
 
     @media (max-width: 560px) {
       .card { padding: 36px 24px; }
@@ -194,7 +195,7 @@
 
       <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="c6fd1c44-fe66-476f-9b7f-9735b5bc7853" />
-        <input type="hidden" name="subject" value="New TeamThrive Contact Form Submission" />
+        <input type="hidden" id="subject" name="subject" value="New TeamThrive Contact Form Submission" />
         <input type="hidden" name="cc" value="aa@teamthrive.com" />
 
         <div class="field">
@@ -228,6 +229,27 @@
 
 <script>
   const form = document.getElementById('contact-form');
+
+  /* Arriving from "Book a call or demo": write the request out so the
+     visitor only adds a name and email. Only known values are used. */
+  (function () {
+    const p = new URLSearchParams(location.search), pick = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : '';
+    const kind = pick({ call: 'call', demo: 'demo' }, p.get('book'));
+    if (!kind) return;
+    const who = pick({ club: 'I’m with a club or gym.', coach: 'I coach a team.', parent: 'I’m a parent.' }, p.get('who'));
+    const when = pick({ mornings: 'weekday mornings', afternoons: 'weekday afternoons', evenings: 'weekday evenings', weekends: 'weekends', any: 'any time' }, p.get('when'));
+    const $ = s => document.querySelector(s);
+    document.body.classList.add('booking');
+    document.title = 'Book a ' + kind + ' | TeamThrive';
+    $('.card-label').textContent = 'Last step';
+    $('.card-title').textContent = 'Book a ' + kind;
+    $('.card-sub').textContent = 'Add your name and email. Team Thrive will email you to set a time.';
+    $('#subject').value = 'TeamThrive: ' + kind + ' request';
+    $('#message').value = ['I’d like to book a ' + kind + '.', who, when && 'Best time: ' + when + '.'].filter(Boolean).join('\n');
+    form.querySelector('.btn').textContent = 'Send request';
+    $('#success-msg h2').textContent = 'Request sent';
+    $('#success-msg p').textContent = 'Team Thrive will email you to set a time for your ' + kind + '.';
+  })();
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = form.querySelector('.btn');

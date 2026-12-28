@@ -158,8 +158,9 @@
       l: [CONTACT, ['Privacy policy', 'privacy-policy.html']], n: ['cancel', 'privacy'] },
     { id: 'demo', q: 'Can I see a demo?',
       k: ['!video+watch|see', '!see+looks like|look like', '!walk me|walk us|walk+through', '!call|meeting+see it|show|demo', '!demo', '!screenshots', '!show me+works|app|it', 'demo', 'see a demo', 'watch', 'demo video', 'walkthrough', 'walk through', 'show me', 'see it in action', 'screenshots', 'what does it look like', 'book a call', 'schedule a call', 'presentation', 'try it'],
-      a: 'There’s a three-minute video showing how a club sets up teams, invites families, runs a season and gets paid.\n\nWant to see it with your own teams? Send a note on the contact page and Team Thrive can set it up for you. You can also download the app free and try it.',
-      l: [DEMO, CONTACT], n: ['start', 'clubs', 'cost'] },
+      a: 'There’s a three-minute video showing how a club sets up teams, invites families, runs a season and gets paid.\n\nWant to see it with your own teams? I can help you book a call or a demo.',
+      l: [DEMO], n: ['book', 'start', 'cost'] },
+    { id: 'book', q: 'Book a call or demo', k: [], a: 'I can help you book a call or a demo. It takes three quick taps.', l: [['Book on the contact page', 'contact.html?book=demo']], n: ['what', 'cost'] },
     { id: 'compare', q: 'How is it different from other apps?',
       k: ['!other apps|similar apps', 'teamsnap', 'gamechanger', 'game changer', 'sportsengine', 'sports engine', 'heja', 'spond', 'teamapp', 'leagueapps', 'playmetrics', 'byga', 'hudl', 'groupme', 'band app', 'different from', 'difference between', 'compare', 'compared', 'comparison', 'better than', 'vs', 'versus', 'other apps', 'alternative', 'competitors'],
       a: 'I can’t compare it with other apps feature by feature, but here’s what Team Thrive puts in one place:\n\n• Rosters, scheduling and attendance\n• Messages with read receipts\n• Dues, payments and waivers\n• AI video review\n\nIt’s free for clubs and coaches with no subscription. The easiest way to compare is to watch the demo or try it with one team.',
@@ -282,7 +283,7 @@
     { id: 'phonecall', q: 'Is there a phone number?',
       k: ['phone number', 'number to call', 'can i call', 'call you', 'call someone', 'call me', 'telephone', 'hotline', 'phone support', 'email address', 'your email', 'whats your email', 'support email', 'live chat', 'text you'],
       a: 'There’s no support phone number on the site. The contact page is the best way to reach someone: fill out the short form and Team Thrive replies by email.\n\nIf you’d rather talk, say so in your message and ask for a call.',
-      l: [CONTACT], n: ['response', 'talk', 'demo'] },
+      l: [CONTACT], n: ['book', 'response', 'talk'] },
     { id: 'legal', q: 'Where are the legal terms?',
       k: ['!liable|liability|sue|lawsuit|lawyer', '!responsible+hurt|injured|injury', '!terms', '!agreeing+terms', 'terms', 'terms of service', 'terms and conditions', 'legal', 'lawsuit', 'sue', 'lawyer', 'attorney', 'arbitration', 'liability', 'liable', 'waive', 'user agreement', 'eula', 'legal responsibility', 'who is responsible if', 'responsible+injury|hurt', 'your policies', 'the policies', 'copyright', 'dmca', 'intellectual property'],
       a: 'The Terms of Service cover how the app works legally, including payments, liability and how disputes are handled. The Privacy Policy and Parental Consent pages cover children’s information.\n\nTeam Thrive is software. Clubs and coaches run the practices and games, and they’re responsible for supervising them. I can’t give legal advice.',
@@ -497,9 +498,9 @@
     { id: 'talk', q: 'Can I talk to someone?',
       k: ['!how+reach|contact+you|someone|team thrive|support', '!email|talk|speak+someone|person|human|somebody', 'talk to someone', 'talk to a person', 'human', 'real person', 'contact', 'contact us', 'email you', 'customer support', 'get support', 'need support', 'call', 'call me', 'phone number', 'speak to', 'speak with', 'problem', 'not working', 'doesnt work', 'wont open', 'wont load', 'crashes', 'crashing', 'bug', 'broken', 'error', 'forgot my password', 'password', 'locked out', 'customer service', 'partner', 'partnership', 'press', 'invest'],
       a: 'Fill out the short form on the contact page and Team Thrive will reply by email.\n\nIf something isn’t working, say what phone you have and what you were trying to do. That helps them sort it out faster. Please don’t include a password.',
-      l: [CONTACT], n: ['app', 'join'] }
+      l: [CONTACT], n: ['book', 'app', 'join'] }
   ];
-  var START = ['what', 'cost', 'clubs', 'coaches', 'parents', 'app'];
+  var START = ['book', 'what', 'cost', 'clubs', 'coaches', 'parents'];
   var byId = {};
   QA.forEach(function (x) { byId[x.id] = x; });
 
@@ -761,6 +762,7 @@
   '#tt-ask .u{max-width:85%;align-self:flex-end;background:#26262B;color:#fff;padding:9px 14px;border-radius:12px;overflow-wrap:anywhere;font-size:16px}' +
   '#tt-ask .l{display:flex;flex-wrap:wrap;gap:4px 18px}' +
   '#tt-ask .l a{color:#22D3C5;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}' +
+  '#tt-ask .l a.go{background:#22D3C5;color:#06201E;text-decoration:none;padding:12px 18px;border-radius:10px}#tt-ask .l a.go:hover{background:#4BE0D4}' +
   '#tt-ask .c{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}' +
   '#tt-ask .c button{min-height:44px;padding:8px 14px;border:1px solid #3A3A40;border-radius:10px;background:#17171A;color:#fff;font-size:15px;text-align:left}' +
   '#tt-ask .c button:hover{border-color:#22D3C5}' +
@@ -875,10 +877,47 @@
       chips(START);
     }
   }
+  /* Booking: three taps, then the contact form opens with the request
+     written out. Names and email go in that form, never in the chat. */
+  var BOOK_RE = /\b(book|schedule|set up|arrange|request|sign up for|get|want|need|like|have|do|can i|can we)\b.*\b(demo|call|zoom|meeting|appointment|consultation)\b|^(please |can you |could you |will you |can someone |could someone |someone )*call (me|us)( back| please| today| tomorrow| later)*$|\b(give me a call|get on a call|hop on a call|jump on a call|talk to sales|speak to sales|contact sales|sales team|sales rep)\b|^(a )?(demo|call|meeting|appointment|book|booking|consultation)( please)?$/;
+  var NOT_BOOK = /\b(watch|video|demo (period|account|version)|names|see (a|the|your) demo|call (some|any)(one|body)|call (them|him|her)|practice|practices|game|games|event|events|coach|coaches|parent|parents|team|teams|child|kid|son|daughter|911|police|tournament|cancel|reschedule|athlete|athletes|player|players)\b/;
+  function wantsBook(t) { t = clean(t).trim(); return BOOK_RE.test(t) && !NOT_BOOK.test(t); }
+  var STEPS = [
+    ['kind', 'Happy to help you book. Which would you like?', [['A quick call', 'call'], ['A demo of the app', 'demo']]],
+    ['who', 'Who are you with?', [['A club or gym', 'club'], ['I coach a team', 'coach'], ['I’m a parent', 'parent'], ['I’m an athlete', 'athlete'], ['Something else', 'other']]],
+    ['when', 'When is best for you?', [['Weekday mornings', 'mornings'], ['Weekday afternoons', 'afternoons'], ['Weekday evenings', 'evenings'], ['Weekends', 'weekends'], ['Any time', 'any']]]
+  ];
+  function book(i, got) {
+    var step = STEPS[i], old = log.querySelector('.c'); if (old) old.remove();
+    if (got.who === 'athlete') {
+      say('Great that you’re interested! Please ask a parent, guardian or coach to book it with you. They can use this same button.');
+      chips(['athletes', 'what', 'app']); lastHit = null; return;
+    }
+    if (!step) {
+      say('Almost done. The next page has your request filled in. Add your name and email, press send, and Team Thrive will email you to set a time.');
+      var d = el('div', 'l'), a = el('a', 'go', got.kind === 'call' ? 'Finish booking my call' : 'Finish booking my demo');
+      a.href = 'contact.html?book=' + got.kind + '&who=' + got.who + '&when=' + got.when;
+      d.appendChild(a); log.appendChild(d); chips(['what', 'cost']); lastHit = null; return;
+    }
+    say(step[1]);
+    var c = el('div', 'c');
+    step[2].forEach(function (o) {
+      var b = el('button', '', o[0]); b.type = 'button';
+      b.addEventListener('click', function () {
+        if (busy) return;
+        var mine = el('div', 'u', o[0]), next = {}; for (var k in got) next[k] = got[k];
+        next[step[0]] = o[1]; log.appendChild(mine); book(i + 1, next);
+        log.scrollTop = mine.offsetTop - log.offsetTop - 14; focusInput();
+      });
+      c.appendChild(b);
+    });
+    log.appendChild(c);
+  }
   function ask(text, hit) {
     if (busy) return false;
     var mine = el('div', 'u', text); log.appendChild(mine);
     function top() { log.scrollTop = mine.offsetTop - log.offsetTop - 14; }
+    if (hit ? hit.id === 'book' : !danger(clean(text)) && wantsBook(text)) { book(0, {}); top(); return true; }
     /* Hellos and thanks don't need the AI. */
     var quick = AI && !hit && chat(text);
     if (quick && /^(hello|thanks|bye)$/.test(quick.id)) hit = quick;
@@ -908,19 +947,28 @@
     });
     return true;
   }
-  function show() {
+  var back = open;
+  function show(mode) {
     if (!window.ttAskModel && !show.asked) { show.asked = 1; var m = document.createElement('script'); m.src = SRC.replace(/ask\.js.*$/, 'ask-model.js'); document.head.appendChild(m); }
     panel.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
-    if (!log.childNodes.length) {
-      log.appendChild(el('div', 'b', 'Hi! What would you like to know? Pick a question or type your own.'));
+    if (mode === 'book') { ask(byId.book.q, byId.book); }
+    else if (!log.childNodes.length) {
+      log.appendChild(el('div', 'b', 'Hi! I can answer questions about Team Thrive or help you book a call or demo.'));
       chips(START);
     }
     /* On phones, leave the keyboard closed so the questions stay visible. */
     if (window.matchMedia('(pointer: coarse)').matches) close.focus(); else input.focus();
   }
-  function hide() { panel.hidden = true; open.hidden = false; open.setAttribute('aria-expanded', 'false'); open.focus(); }
+  function hide() { panel.hidden = true; open.hidden = false; open.setAttribute('aria-expanded', 'false'); back.focus({ preventScroll: true }); }
 
-  open.addEventListener('click', show);
+  open.addEventListener('click', function () { back = open; show(); });
+  /* Any link marked data-ask opens the chat; without this script it is
+     still an ordinary link to the contact page. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ask]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); back = a; show(a.getAttribute('data-ask'));
+  });
   close.addEventListener('click', hide);
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); hide(); } });
   form.addEventListener('submit', function (e) {
