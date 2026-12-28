@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Team Thrive: run your whole team in one app</title>
-  <meta name="description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch a one-minute demo or book a call." />
+  <meta name="description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch the demo or book a call." />
   <meta property="og:title" content="Team Thrive: run your whole team in one app" />
-  <meta property="og:description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch a one-minute demo or book a call." />
+  <meta property="og:description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch the demo or book a call." />
   <meta property="og:url" content="https://teamthrive.com" />
   <meta property="og:site_name" content="TeamThrive" />
   <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Team Thrive: run your whole team in one app" />
-  <meta name="twitter:description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch a one-minute demo or book a call." />
+  <meta name="twitter:description" content="One app for youth sports teams: schedules, messages, attendance and payments. Watch the demo or book a call." />
   <meta name="twitter:image" content="https://teamthrive.com/og-image-v2.png" />
 
   <!-- Favicon -->
@@ -81,6 +81,8 @@
     h2 { font-size: clamp(34px, 4vw, 54px); }
     #roles .in { max-width: 1040px; }
     .who { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+    .card { overflow: hidden; padding: 0 30px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    .card img { display: block; width: calc(100% + 60px); height: auto; margin: 0 -30px 24px; border-bottom: 1px solid var(--line); }
     .who a { display: block; padding: 28px 30px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; text-decoration: none; transition: border-color .15s; }
     .who a:hover { border-color: var(--teal); }
     .who h3 { font-size: 27px; }
@@ -129,6 +131,9 @@
       #demo { aspect-ratio: 1; border-radius: 16px; }
       .who { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
       .who a { padding: 17px 20px; }
+      .card { padding: 0 20px 17px; }
+      .card img { width: calc(100% + 40px); margin: 0 -20px 15px; }
+      #ai-coach { padding-bottom: 84px; }
       .who h3 { font-size: 23px; }
       .who p { margin-top: 5px; font-size: 16px; line-height: 1.4; }
       #roles { padding-bottom: 84px; }
@@ -175,8 +180,8 @@
       </div>
     </div>
     <div class="vid">
-      <video id="demo" controls muted playsinline preload="metadata" aria-label="One-minute demo: what Team Thrive is and how to use it"></video>
-      <noscript><a href="team-thrive-demo.mp4">Watch the one-minute demo</a></noscript>
+      <video id="demo" controls muted playsinline preload="metadata" aria-label="Demo: what Team Thrive is and how to use it"></video>
+      <noscript><a href="team-thrive-demo.mp4">Watch the demo</a></noscript>
     </div>
   </div>
 </section>
@@ -189,6 +194,16 @@
       <a href="for-coaches.html"><h3>Coaches</h3><p>Set the schedule, message the team and track attendance.</p></a>
       <a href="for-parents.html"><h3>Parents</h3><p>Know where to be, what’s due and what changed.</p></a>
       <a href="for-athletes.html"><h3>Athletes 13+</h3><p>Your schedule, your team chat and your own profile.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="ai-coach">
+  <div class="in">
+    <h2>Help every athlete improve</h2>
+    <div class="who">
+      <div class="card"><img src="demo-coach-ai.jpg" width="690" height="307" alt="Coach AI’s written feedback on a game clip" /><h3>Coach AI</h3><p>Add a practice or game clip and get feedback on what to work on. Free for coaches, and part of the family plans.</p></div>
+      <div class="card"><img src="demo-journal.jpg" width="690" height="307" alt="An athlete’s journal note about their progress" /><h3>Athlete journal</h3><p>Athletes write down their progress and what they want to work on next. Part of the family plans.</p></div>
     </div>
   </div>
 </section>
