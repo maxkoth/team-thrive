@@ -56,12 +56,28 @@ export function problem(answer) {
 
 export function readReply(text) {
   let r;
-  try { r = JSON.parse(text); } catch { return null; }
+  try { r = JSON.parse(text); } catch {
+    /* Some models send the same reply twice in a row. Use the first. */
+    const end = text.indexOf('}{');
+    try { r = JSON.parse(text.slice(0, end + 1)); } catch { return null; }
+  }
   if (!r || typeof r.answer !== 'string' || !Array.isArray(r.links) ||
       !['answered', 'unknown', 'declined'].includes(r.outcome)) return null;
   const links = [...new Set(r.links.filter((l) => LINKS.includes(l)))].slice(0, 2);
   if (r.outcome === 'unknown' && !links.includes('contact')) links.splice(1, 1, 'contact');
   return { answer: r.answer.replace(/\*\*/g, '').trim(), links, outcome: r.outcome };
+}
+
+/* Used in place of an answer that quoted an amount we don't publish. The fee is
+   worked out here, so it's always right. */
+export function prices(q) {
+  const n = [...q.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => Number(m[0].replace(/,/g, ''))).filter((x) => x >= 5 && x <= 100000);
+  const usd = (c) => '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100).toString();
+  if (n.length === 1 && /\b(?:fee|percent)\b|3\s*%/i.test(q) && /\b(?:tournament|event|game|competition|meet|3 percent)\b|3\s*%/i.test(q)) {
+    const c = Math.round(n[0] * 100), f = Math.round(c * 0.03);
+    return { answer: `The 3% fee on ${usd(c)} is ${usd(f)}. The family pays ${usd(c + f)} and the club gets ${usd(c)}.`, links: ['how-it-works'], outcome: 'answered' };
+  }
+  return { answer: 'Here are the prices:\n\n• Clubs and coaches: free\n• Parents: free for schedules, messages and alerts\n• Optional family plans: $9.99 per month for one child, or $17.99 per month for two or three\n• Event payments: a 3% fee, paid by the family', links: ['how-it-works'], outcome: 'answered' };
 }
 
 /* The conversation is handed back to the browser signed, so a visitor

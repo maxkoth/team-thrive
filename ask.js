@@ -940,7 +940,6 @@
       if (r.outcome !== 'answered') chips(START);
     }).catch(function () {
       wait.remove();
-      if (code) note.textContent = 'Preview: the AI isn’t switched on yet, so these are written answers.';
       answer(text, null);
     }).then(function () {
       clearTimeout(timer); busy = false; send.disabled = false; top();

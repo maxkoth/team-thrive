@@ -3,13 +3,15 @@
    signs in with the token Vercel gives each request, so there is no key to keep. */
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { SYSTEM, SCHEMA } from './_prompt.js';
-import { MAX_QUESTION, tidy, redact, problem, readReply, pack, unpack, limiter } from './_guard.js';
+import { MAX_QUESTION, tidy, redact, problem, readReply, prices, pack, unpack, limiter } from './_guard.js';
 
 export const config = { maxDuration: 30 };
 
-/* Tried in order. Both are covered by the free credit. */
-const MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'deepseek/deepseek-v4.1-flash-1214'];
-const TRY_MS = 10000;
+/* Tried in order. All are covered by the free credit, which allows each one about
+   five questions a minute, so a busy one is skipped for the next. If every one is
+   busy or the credit runs out, the page falls back to its written answers. */
+const MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'openai/gpt-5-mini', 'mistral/mistral-large-3', 'openai/gpt-oss-120b'];
+const TRY_MS = 9000, TOTAL_MS = 20000;
 
 /* Locked until testing is finished: only a caller holding a test code gets in.
    These are fingerprints of the codes, so they're safe to publish. */
@@ -26,7 +28,7 @@ function hasCode(req, hash) {
 }
 
 /* One question to one model, using only providers that neither keep it nor train on it. */
-async function gateway({ token, model, system, messages }) {
+async function gateway({ token, model, system, messages, ms }) {
   const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
@@ -38,7 +40,7 @@ async function gateway({ token, model, system, messages }) {
       response_format: { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema: SCHEMA } },
       providerOptions: { gateway: { zeroDataRetention: true, disallowPromptTraining: true } }
     }),
-    signal: AbortSignal.timeout(TRY_MS)
+    signal: AbortSignal.timeout(ms)
   });
   if (!r.ok) throw Object.assign(new Error('gateway'), { status: r.status, detail: (await r.text()).slice(0, 600) + ' retry ' + r.headers.get('retry-after') });
   const j = await r.json(), c = j.choices?.[0];
@@ -83,9 +85,12 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
     const decline = { answer: 'I can only help with questions about Team Thrive. What would you like to know about the app?', links: [], outcome: 'declined' };
     const pick = tester && req.headers['x-ask-model'];
     let reply = null, blocked = null, usage, used, raw;
+    const until = Date.now() + TOTAL_MS;
     for (const model of pick ? [String(pick)] : MODELS) {
+      const ms = Math.min(TRY_MS, until - Date.now());
+      if (ms < 1500) break;
       let r;
-      try { r = await ai({ token, model, system: SYSTEM, messages }); }
+      try { r = await ai({ token, model, system: SYSTEM, messages, ms }); }
       catch (e) {
         blocked = String(e?.status || (e?.name === 'TimeoutError' ? 'slow' : 'other'));
         raw = e?.detail;
@@ -97,7 +102,7 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
       if (r.stop === 'content_filter') { reply = decline; blocked = 'refusal'; }
       else if (r.stop === 'stop' && typeof r.text === 'string') {
         reply = readReply(r.text);
-        if (reply && (blocked = problem(reply.answer))) reply = decline;
+        if (reply && (blocked = problem(reply.answer))) reply = blocked === 'price' ? prices(q) : decline;
       }
       if (reply) break;
       blocked = 'unreadable ' + r.stop; raw = String(r.text).slice(0, 600);
