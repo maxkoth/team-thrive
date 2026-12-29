@@ -98,7 +98,7 @@
       margin-bottom: 8px;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: #0B0B0D;
       border: 1px solid #5A5A62;
@@ -110,7 +110,7 @@
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       border-color: #22D3C5;
       background: rgba(34,211,197,0.04);
     }
@@ -169,6 +169,10 @@
       color: rgba(255,255,255,0.25);
     }
 
+    select { height: 52px; appearance: none; background: #0B0B0D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center !important; cursor: pointer; }
+    select option { background: #17171A; }
+    .minor { margin: 0 0 20px; font-size: 15px; color: #C9C9CF; }
+
     /* Nothing sits over the send button on the last step. */
     body.booking #tt-ask .o { display: none; }
 
@@ -208,6 +212,39 @@
           <input type="email" id="email" name="email" placeholder="your@email.com" required />
         </div>
 
+        <!-- Off unless the visitor came to book (see the script below) -->
+        <div id="booking" hidden>
+          <div class="field">
+            <label for="kind">What would you like?</label>
+            <select id="kind" name="Would like" disabled>
+              <option>A demo of the app</option>
+              <option>A quick call</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="who">Who are you with?</label>
+            <select id="who" name="With" disabled required>
+              <option value="">Choose one</option>
+              <option data-k="club">A club or gym</option>
+              <option data-k="coach">I coach a team</option>
+              <option data-k="parent">I’m a parent</option>
+              <option data-k="other">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="when">Best time for you</label>
+            <select id="when" name="Best time" disabled required>
+              <option value="">Choose one</option>
+              <option data-k="mornings">Weekday mornings</option>
+              <option data-k="afternoons">Weekday afternoons</option>
+              <option data-k="evenings">Weekday evenings</option>
+              <option data-k="weekends">Weekends</option>
+              <option data-k="any">Any time</option>
+            </select>
+          </div>
+          <p class="minor">Under 18? Please ask a parent or coach to book.</p>
+        </div>
+
         <div class="field">
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
@@ -230,25 +267,28 @@
 <script>
   const form = document.getElementById('contact-form');
 
-  /* Arriving from "Book a call or demo": write the request out so the
-     visitor only adds a name and email. Only known values are used. */
+  /* Arriving from "Book a call or demo": the same form, with three quick
+     choices in place of a blank message. Only known values are used. */
   (function () {
-    const p = new URLSearchParams(location.search), pick = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : '';
-    const kind = pick({ call: 'call', demo: 'demo' }, p.get('book'));
-    if (!kind) return;
-    const who = pick({ club: 'I’m with a club or gym.', coach: 'I coach a team.', parent: 'I’m a parent.' }, p.get('who'));
-    const when = pick({ mornings: 'weekday mornings', afternoons: 'weekday afternoons', evenings: 'weekday evenings', weekends: 'weekends', any: 'any time' }, p.get('when'));
+    const p = new URLSearchParams(location.search), kind = p.get('book');
+    if (kind !== 'call' && kind !== 'demo') return;
     const $ = s => document.querySelector(s);
     document.body.classList.add('booking');
-    document.title = 'Book a ' + kind + ' | TeamThrive';
-    $('.card-label').textContent = 'Last step';
-    $('.card-title').textContent = 'Book a ' + kind;
-    $('.card-sub').textContent = 'Add your name and email. Team Thrive will email you to set a time.';
-    $('#subject').value = 'TeamThrive: ' + kind + ' request';
-    $('#message').value = ['I’d like to book a ' + kind + '.', who, when && 'Best time: ' + when + '.'].filter(Boolean).join('\n');
+    document.title = 'Book a call or demo | TeamThrive';
+    $('.card-label').textContent = 'Free';
+    $('.card-title').textContent = 'Book a call or demo';
+    $('.card-sub').textContent = 'Fill this in and Team Thrive will email you to set a time.';
+    $('#booking').hidden = false;
+    $('#booking').querySelectorAll('select').forEach(s => { s.disabled = false; });
+    $('#kind').value = kind === 'call' ? 'A quick call' : 'A demo of the app';
+    const pick = (id, k) => { const o = $(id + ' option[data-k="' + CSS.escape(k || '') + '"]'); if (o) o.selected = true; };
+    pick('#who', p.get('who')); pick('#when', p.get('when'));
+    $('label[for=message]').textContent = 'Anything else? (optional)';
+    $('#message').required = false; $('#message').placeholder = 'Your sport, how many teams, questions…';
+    $('#subject').value = 'TeamThrive: booking request';
     form.querySelector('.btn').textContent = 'Send request';
     $('#success-msg h2').textContent = 'Request sent';
-    $('#success-msg p').textContent = 'Team Thrive will email you to set a time for your ' + kind + '.';
+    $('#success-msg p').textContent = 'Team Thrive will email you to set a time.';
   })();
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -275,6 +315,5 @@
   });
 </script>
 
-<script defer src="ask.js"></script>
 </body>
 </html>
