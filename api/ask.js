@@ -40,7 +40,7 @@ async function gateway({ token, model, system, messages }) {
     }),
     signal: AbortSignal.timeout(TRY_MS)
   });
-  if (!r.ok) throw Object.assign(new Error('gateway'), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error('gateway'), { status: r.status, detail: (await r.text()).slice(0, 600) + ' retry ' + r.headers.get('retry-after') });
   const j = await r.json(), c = j.choices?.[0];
   return { stop: c?.finish_reason, text: c?.message?.content, usage: j.usage };
 }
@@ -82,12 +82,13 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
 
     const decline = { answer: 'I can only help with questions about Team Thrive. What would you like to know about the app?', links: [], outcome: 'declined' };
     const pick = tester && req.headers['x-ask-model'];
-    let reply = null, blocked = null, usage, used;
+    let reply = null, blocked = null, usage, used, raw;
     for (const model of pick ? [String(pick)] : MODELS) {
       let r;
       try { r = await ai({ token, model, system: SYSTEM, messages }); }
       catch (e) {
         blocked = String(e?.status || (e?.name === 'TimeoutError' ? 'slow' : 'other'));
+        raw = e?.detail;
         /* The status only: never the question, and never the error text. */
         console.error('ask: request failed', model, blocked);
         continue;
@@ -99,9 +100,9 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
         if (reply && (blocked = problem(reply.answer))) reply = decline;
       }
       if (reply) break;
-      blocked = 'unreadable ' + r.stop;
+      blocked = 'unreadable ' + r.stop; raw = String(r.text).slice(0, 600);
     }
-    if (!reply) return send(503, tester ? { error: 'unavailable', blocked } : { error: 'unavailable' });
+    if (!reply) return send(503, tester ? { error: 'unavailable', blocked, raw } : { error: 'unavailable' });
 
     const out = { ...reply, state: pack(token, [...turns, { q, a: reply.answer }], now()) };
     if (tester) { out.blocked = blocked; out.usage = usage; out.model = used; }
