@@ -1,10 +1,15 @@
-/* Answers typed questions on teamthrive.com. Nothing is logged or stored here. */
-import Anthropic from '@anthropic-ai/sdk';
+/* Answers typed questions on teamthrive.com. Nothing is logged or stored here.
+   The AI runs through Vercel's AI Gateway on its monthly free credit. The site
+   signs in with the token Vercel gives each request, so there is no key to keep. */
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { SYSTEM, SCHEMA } from './_prompt.js';
 import { MAX_QUESTION, tidy, redact, problem, readReply, pack, unpack, limiter } from './_guard.js';
 
 export const config = { maxDuration: 30 };
+
+/* Tried in order. Both are covered by the free credit. */
+const MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'deepseek/deepseek-v4.1-flash-1214'];
+const TRY_MS = 10000;
 
 /* Locked until testing is finished: only a caller holding a test code gets in.
    These are fingerprints of the codes, so they're safe to publish. */
@@ -20,7 +25,27 @@ function hasCode(req, hash) {
   return timingSafeEqual(createHash('sha256').update(code).digest(), Buffer.from(hash, 'hex'));
 }
 
-export function makeHandler({ client, secret, live = LIVE, allow = limiter(), now = Date.now }) {
+/* One question to one model, using only providers that neither keep it nor train on it. */
+async function gateway({ token, model, system, messages }) {
+  const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    body: JSON.stringify({
+      model,
+      max_tokens: 2500,
+      reasoning_effort: 'low',
+      messages: [{ role: 'system', content: system }, ...messages],
+      response_format: { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema: SCHEMA } },
+      providerOptions: { gateway: { zeroDataRetention: true, disallowPromptTraining: true } }
+    }),
+    signal: AbortSignal.timeout(TRY_MS)
+  });
+  if (!r.ok) throw Object.assign(new Error('gateway'), { status: r.status });
+  const j = await r.json(), c = j.choices?.[0];
+  return { stop: c?.finish_reason, text: c?.message?.content, usage: j.usage };
+}
+
+export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter(), now = Date.now } = {}) {
   return async function handler(req, res) {
     const send = (status, body) => {
       res.setHeader('Cache-Control', 'no-store');
@@ -41,50 +66,47 @@ export function makeHandler({ client, secret, live = LIVE, allow = limiter(), no
     const q = redact(tidy(body.q));
     if (!q) return send(400, { error: 'body' });
 
-    if (!secret || !client) return send(503, { error: 'unavailable' });
+    /* Vercel sets this header itself and overwrites anything a visitor sends in it. */
+    const token = secret ?? req.headers['x-vercel-oidc-token'];
+    if (!token) return send(503, { error: 'unavailable' });
     const ip = String(req.headers['x-real-ip'] || 'none');
     /* Test runs skip the visitor limit unless they are testing it. */
     if ((!tester || req.headers['x-ask-limit']) && !allow(ip, now())) return send(429, { error: 'busy' });
 
-    const turns = unpack(secret, body.state, now());
+    const turns = unpack(token, body.state, now());
     const messages = turns.flatMap((t) => [
       { role: 'user', content: t.q },
       { role: 'assistant', content: t.a }
     ]);
     messages.push({ role: 'user', content: q });
 
-    let r;
-    try {
-      r = await client.beta.messages.create({
-        model: 'claude-opus-5-6',
-        max_tokens: 4000,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-        output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-        messages
-      });
-    } catch (e) {
-      /* The status only: never the question, and never the error text. */
-      console.error('ask: request failed', e instanceof Anthropic.APIError ? e.status : 'other');
-      return send(503, { error: 'unavailable' });
-    }
-
     const decline = { answer: 'I can only help with questions about Team Thrive. What would you like to know about the app?', links: [], outcome: 'declined' };
-    let reply = null, blocked = null;
-    if (r.stop_reason === 'refusal') { reply = decline; blocked = 'refusal'; }
-    else if (r.stop_reason === 'end_turn') {
-      const text = r.content.filter((b) => b.type === 'text').pop();
-      reply = text ? readReply(text.text) : null;
-      if (reply && (blocked = problem(reply.answer))) reply = decline;
+    const pick = tester && req.headers['x-ask-model'];
+    let reply = null, blocked = null, usage, used;
+    for (const model of pick ? [String(pick)] : MODELS) {
+      let r;
+      try { r = await ai({ token, model, system: SYSTEM, messages }); }
+      catch (e) {
+        blocked = String(e?.status || (e?.name === 'TimeoutError' ? 'slow' : 'other'));
+        /* The status only: never the question, and never the error text. */
+        console.error('ask: request failed', model, blocked);
+        continue;
+      }
+      usage = r.usage; used = model; blocked = null;
+      if (r.stop === 'content_filter') { reply = decline; blocked = 'refusal'; }
+      else if (r.stop === 'stop' && typeof r.text === 'string') {
+        reply = readReply(r.text);
+        if (reply && (blocked = problem(reply.answer))) reply = decline;
+      }
+      if (reply) break;
+      blocked = 'unreadable ' + r.stop;
     }
-    if (!reply) return send(503, { error: 'unavailable' });
+    if (!reply) return send(503, tester ? { error: 'unavailable', blocked } : { error: 'unavailable' });
 
-    const out = { ...reply, state: pack(secret, [...turns, { q, a: reply.answer }], now()) };
-    if (tester) { out.blocked = blocked; out.usage = r.usage; }
+    const out = { ...reply, state: pack(token, [...turns, { q, a: reply.answer }], now()) };
+    if (tester) { out.blocked = blocked; out.usage = usage; out.model = used; }
     send(200, out);
   };
 }
 
-const key = process.env.ANTHROPIC_API_KEY;
-export default makeHandler({ secret: key, client: key ? new Anthropic({ timeout: 20000, maxRetries: 1 }) : null });
+export default makeHandler();
