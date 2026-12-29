@@ -7,10 +7,14 @@ import { MAX_QUESTION, tidy, redact, problem, readReply, prices, pack, unpack, l
 
 export const config = { maxDuration: 30 };
 
-/* Tried in order. All are covered by the free credit, which allows each one about
+/* Tried in order, chosen by testing: two others were talked into a false price.
+   All are covered by the free credit, which allows each one about
    five questions a minute, so a busy one is skipped for the next. If every one is
    busy or the credit runs out, the page falls back to its written answers. */
-const MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'openai/gpt-5-mini', 'mistral/mistral-large-3', 'openai/gpt-oss-120b'];
+const MODELS = [
+  'paperinstruments/ultramarine-1-flash', 'nvidia/nemotron-3-ultra-550b-a55b', 'meta/muse-ember',
+  'mistral/mistral-5-nano', 'openai/gpt-5-mini'
+];
 const TRY_MS = 9000, TOTAL_MS = 20000;
 
 /* Locked until testing is finished: only a caller holding a test code gets in.

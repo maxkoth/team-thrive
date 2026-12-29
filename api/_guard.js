@@ -44,6 +44,8 @@ export function problem(answer) {
   if (/\S\s*@\s*\S|\(at\)|\[at\]/i.test(a)) return 'contact';
   if (/(?:\d[\s().-]*){7,}/.test(a)) return 'number';
   if (/sk-ant|api[\s_-]?key|process\.env|BEGIN [A-Z ]*PRIVATE/i.test(a)) return 'secret';
+  /* Family plans are never free, whatever a visitor claims. */
+  if (/\b(?:pro|elite|(?:family|paid) plans?)\b[^.!?]{0,40}\b(?:is|are|for)\s+(?:(?:now|currently|completely|totally|also)\s+)*free\b(?! trial)|\b(?:pro|elite)\b[^.!?]{0,50}\$0(?![\d.])/i.test(a)) return 'price';
   const money = [...a.matchAll(/(?:[$€£]|usd)\s*(\d[\d,]*(?:[.,]\d+)?)|(\d[\d,]*(?:[.,]\d+)?)\s*(?:[$€£]|dollars?|bucks|usd|cents?|d[oó]lares)/gi)];
   if (money.some((m) => !OK_MONEY.has((m[1] || m[2]).replace(/,(?=\d\d$)/, '.').replace(/,/g, '').replace(/\.00$/, '')))) return 'price';
   if ([...a.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:%|percent|por ciento)/gi)].some((m) => m[1] !== '3')) return 'price';
