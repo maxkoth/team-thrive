@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TeamThrive — Deck Preview</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Preview: teamthrive.com rebuilt as a full-screen deck." />
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script>document.documentElement.className += ' js';</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   A full-screen deck, not a scrolling page.
+
+   willventures.com does not scroll: its document height equals the
+   window height on desktop and on mobile, and one wheel notch or swipe
+   moves a `visible` class from one <section> to the next. The outgoing
+   section fades and its text wipes back out; the incoming section's
+   text wipes in behind a 45-degree gradient mask. That swap is what
+   reads as slides going in and out.
+
+   This file reproduces that mechanism on TeamThrive's own content and
+   palette. Timings are theirs: 1.6s headline wipe, 2s media de-blur on
+   a 0.3s delay, 0.1s delay on the buttons, expo-out throughout.
+
+   Without JavaScript none of the deck CSS applies and this degrades to
+   an ordinary scrolling page.
+   ══════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0B0B0D;
+  --surface:   #141417;
+  --ink:       #F4F4F5;
+  --muted:     #A1A1AA;
+  --dim:       #52525B;
+  --accent:    #2DD4BF;
+  --line:      rgba(255,255,255,0.09);
+  --line-2:    rgba(255,255,255,0.16);
+  --clash:     'Clash Display', sans-serif;
+  --body:      'DM Sans', sans-serif;
+  --ui:        'Instrument Sans', sans-serif;
+
+  --ease-expo: cubic-bezier(.19, 1, .22, 1);
+  --wipe-dur:  1.6s;
+  --lift-dur:  1.6s;
+  --media-dur: 2s;
+  --swap-dur:  .7s;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Deck frame ─────────────────────────────────────────────────── */
+.js, .js body { height: 100%; overflow: hidden; }
+.js #deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 28px 128px;
+  min-height: 100vh;
+}
+.js .slide {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity var(--swap-dur) var(--ease-expo), visibility 0s var(--swap-dur);
+}
+.js .slide.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+  transition: opacity var(--swap-dur) var(--ease-expo), visibility 0s 0s;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ── The arrival/departure vocabulary ───────────────────────────────
+   Every rule below is keyed off .visible on the parent slide, so
+   removing the class plays the same motion in reverse — the text
+   wipes back out as the slide leaves. */
+
+.eyebrow {
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: var(--clash);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.02em;
+  font-size: clamp(2.3rem, 6.4vw, 5rem);
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 48ch;
+  margin-top: 26px;
+}
+
+/* headline: diagonal mask wipe.
+   One mask layer at 300% of the element holding a -45deg gradient that
+   runs solid at the bottom-right and clear at the top-left. At 0% 0%
+   the element sits under the clear corner and is hidden; at 100% 100%
+   it sits under the solid corner and is fully shown. */
+.js .wipe {
+  opacity: 0;
+  transform: translate3d(0, 1.1rem, 0);
+  transition:
+    opacity   var(--wipe-dur) var(--ease-expo),
+    transform var(--wipe-dur) var(--ease-expo);
+}
+.js .visible .wipe { opacity: 1; transform: translateZ(0); }
+
+@supports ((-webkit-mask-image: linear-gradient(#000,#000)) or (mask-image: linear-gradient(#000,#000))) {
+  .js .wipe {
+    -webkit-mask-image: linear-gradient(-45deg, #000 42%, rgba(0,0,0,0) 58%);
+            mask-image: linear-gradient(-45deg, #000 42%, rgba(0,0,0,0) 58%);
+    -webkit-mask-size: 300% 300%;  mask-size: 300% 300%;
+    -webkit-mask-position: 0% 0%;  mask-position: 0% 0%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    transition:
+      -webkit-mask-position var(--wipe-dur) var(--ease-expo),
+              mask-position var(--wipe-dur) var(--ease-expo),
+      opacity   var(--wipe-dur) var(--ease-expo),
+      transform var(--wipe-dur) var(--ease-expo);
+  }
+  .js .visible .wipe {
+    -webkit-mask-position: 100% 100%; mask-position: 100% 100%;
+  }
+}
+
+/* body copy, lists and buttons lift 2rem into place */
+.js .lift {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+  transition:
+    opacity   var(--lift-dur) var(--ease-expo),
+    transform var(--lift-dur) var(--ease-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js .visible .lift { opacity: 1; transform: translateZ(0); }
+
+/* media de-blurs out of a 20px blur over 2s, 0.3s behind the text */
+.js .media {
+  opacity: 0;
+  filter: blur(20px);
+  transform: scale(1.04);
+  transition:
+    opacity   var(--media-dur) var(--ease-expo),
+    filter    var(--media-dur) var(--ease-expo),
+    transform var(--media-dur) var(--ease-expo);
+  transition-delay: 300ms;
+}
+.js .visible .media { opacity: 1; filter: blur(0); transform: none; }
+
+/* ── Layouts ────────────────────────────────────────────────────── */
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 46px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 24px;
+}
+.card .n {
+  font-family: var(--clash);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.card h3 {
+  font-family: var(--clash);
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin: 12px 0 10px;
+  letter-spacing: -.01em;
+}
+.card p { font-size: .93rem; line-height: 1.55; color: var(--muted); }
+
+/* Source screenshots vary from 2:1 to nearly 4:1 (My Profile.png is a
+   full-length capture at 750x2976). Fixing the frame and cropping to
+   the top keeps every slide inside the window whatever the ratio. */
+.phone {
+  display: block;
+  margin-inline: auto;
+  width:  min(290px, 68vw);
+  height: min(56vh, 530px);
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 26px;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+
+ul.ticks { list-style: none; margin-top: 30px; }
+ul.ticks li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 13px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+ul.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: .55em;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 46px; }
+.step .num {
+  font-family: var(--clash);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: rgba(45,212,191,.22);
+  line-height: 1;
+}
+.step h3 { font-family: var(--clash); font-size: 1.1rem; font-weight: 600; margin: 10px 0 8px; }
+.step p  { font-size: .92rem; line-height: 1.55; color: var(--muted); }
+
+.btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 11px 20px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color .25s ease, transform .25s ease;
+}
+.store:hover { border-color: rgba(45,212,191,.5); transform: translateY(-2px); }
+.store small { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
+
+.hero-mark {
+  font-family: var(--clash);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8.5vw, 6.6rem);
+  line-height: .92;
+  letter-spacing: -.03em;
+}
+.hero-mark em { font-style: normal; color: var(--accent); }
+
+.big-quote {
+  font-family: var(--clash);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4.1vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 20ch;
+  margin-inline: auto;
+}
+
+/* ── Fixed chrome ───────────────────────────────────────────────── */
+#bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(18px, 3.2vw, 40px);
+  pointer-events: none;
+}
+#bar a, #bar .logo { pointer-events: auto; }
+.logo {
+  font-family: var(--clash);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo em { font-style: normal; color: var(--accent); }
+#bar .cta {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: 100px;
+  padding: 9px 20px;
+  text-decoration: none;
+}
+
+#rail {
+  position: fixed;
+  z-index: 50;
+  right: clamp(16px, 2.4vw, 34px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+#rail button {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color .35s var(--ease-expo), border-color .35s var(--ease-expo), transform .35s var(--ease-expo);
+}
+#rail button[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.32);
+}
+
+#foot {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(18px, 3.2vw, 40px) calc(20px + env(safe-area-inset-bottom));
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  pointer-events: none;
+}
+#count b { color: var(--ink); font-weight: 600; }
+#hint { display: flex; align-items: center; gap: 9px; }
+#hint .arrow {
+  display: inline-block;
+  width: 1px; height: 15px;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  animation: nudge 1.9s var(--ease-expo) infinite;
+}
+@keyframes nudge {
+  0%, 100% { opacity: .25; transform: translateY(-3px); }
+  50%      { opacity: 1;   transform: translateY(3px);  }
+}
+.js body.at-end #hint { opacity: 0; transition: opacity .4s ease; }
+
+/* ── No JavaScript: an ordinary page ────────────────────────────── */
+html:not(.js) .slide { border-bottom: 1px solid var(--line); }
+html:not(.js) #rail, html:not(.js) #hint { display: none; }
+
+/* ── Phones ─────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 26px; }
+  .split .media { order: -1; }
+  .phone { width: min(176px, 44vw); height: min(32vh, 290px); border-radius: 18px; }
+  .cols, .steps { grid-template-columns: 1fr; gap: 12px; margin-top: 26px; }
+  .card { padding: 16px 18px; }
+  .slide { padding: 92px 20px 96px; }
+  #rail { right: 10px; gap: 10px; }
+  #rail button { width: 7px; height: 7px; }
+  .lede { margin-top: 18px; }
+  ul.ticks { margin-top: 20px; }
+  ul.ticks li { margin-bottom: 9px; font-size: .94rem; }
+  .btns { margin-top: 26px; }
+  #foot { font-size: 10px; }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  .cols .card p, .steps .step p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .wipe, .js .lift, .js .media {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    -webkit-mask-image: none !important; mask-image: none !important;
+  }
+  .js .slide { transition: opacity .01s linear, visibility 0s; }
+  #hint .arrow { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header id="bar">
+  <a class="logo" href="index.html">TEAM<em>THRIVE</em></a>
+  <a class="cta" href="#download" data-goto="8">Download</a>
+</header>
+
+<main id="deck">
+
+  <!-- 1 ─────────────────────────────────────────────────────────── -->
+  <section class="slide visible" data-title="Home">
+    <div class="inner">
+      <p class="eyebrow wipe">The operating system for youth sports</p>
+      <h1 class="hero-mark wipe">Unlock your<br><em id="sport">elite</em><br>journey.</h1>
+      <p class="lede lift" style="--d:60ms">
+        Athletes get discovered. Coaches find the right talent. Parents stay in
+        the loop. Organizations stop drowning in the admin.
+      </p>
+      <div class="btns lift" style="--d:140ms">
+        <a class="store" href="https://apps.apple.com/us/app/team-thrive/id6762251288" target="_blank" rel="noopener">
+          <span><small>Download on the</small>App Store</span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.teamthrive.app" target="_blank" rel="noopener">
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Thesis">
+    <div class="inner">
+      <p class="eyebrow wipe" style="text-align:center">The thesis</p>
+      <p class="big-quote wipe">
+        We&rsquo;re not building an app. We&rsquo;re building infrastructure for the
+        next generation of athletics.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Manage">
+    <div class="inner split">
+      <div>
+        <p class="eyebrow wipe">01 — Manage</p>
+        <h2 class="wipe">Everything about your team, in one place.</h2>
+        <ul class="ticks lift" style="--d:60ms">
+          <li>Rosters, waivers and contacts, no spreadsheets</li>
+          <li>Automated dues and payment reminders</li>
+          <li>Real-time scheduling for practices and games</li>
+        </ul>
+      </div>
+      <img class="media phone" src="screens/Team%20roster.png" alt="Team roster screen" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Connect">
+    <div class="inner split">
+      <div>
+        <p class="eyebrow wipe">02 — Connect</p>
+        <h2 class="wipe">Know exactly who saw your message.</h2>
+        <ul class="ticks lift" style="--d:60ms">
+          <li>Team and club messaging with read receipts</li>
+          <li>One thread per team, not fifteen group chats</li>
+          <li>Parents, coaches and athletes in the same place</li>
+        </ul>
+      </div>
+      <img class="media phone" src="screens/Team%20chat.png" alt="Team chat screen" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Recruit">
+    <div class="inner split">
+      <div>
+        <p class="eyebrow wipe">03 — Recruit</p>
+        <h2 class="wipe">A record that travels with the athlete.</h2>
+        <ul class="ticks lift" style="--d:60ms">
+          <li>Verified stats, permanent across every season</li>
+          <li>Highlight reels built from uploaded footage</li>
+          <li>Direct access for college recruiters</li>
+        </ul>
+      </div>
+      <img class="media phone" src="screens/My%20Profile.png" alt="Athlete profile screen" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="AI Coach">
+    <div class="inner">
+      <p class="eyebrow wipe">The AI coach</p>
+      <h2 class="wipe">A film room in your pocket.</h2>
+      <div class="steps">
+        <div class="step lift" style="--d:60ms">
+          <div class="num">01</div><h3>Upload</h3>
+          <p>Any video file — phone footage, sideline clips or full-game recordings.</p>
+        </div>
+        <div class="step lift" style="--d:150ms">
+          <div class="num">02</div><h3>Analyze</h3>
+          <p>Every frame scanned for positioning, speed, decision-making and technical skill.</p>
+        </div>
+        <div class="step lift" style="--d:240ms">
+          <div class="num">03</div><h3>Improve</h3>
+          <p>A personalized training plan with timestamped clips to review and drill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Who It Is For">
+    <div class="inner">
+      <p class="eyebrow wipe">Who it is for</p>
+      <h2 class="wipe">Built for the whole ecosystem.</h2>
+      <div class="cols">
+        <div class="card lift" style="--d:60ms">
+          <div class="n">Elite clubs</div><h3>Club Directors</h3>
+          <p>Multi-team rosters, unified branding, director-level analytics and cross-team scheduling.</p>
+        </div>
+        <div class="card lift" style="--d:150ms">
+          <div class="n">Busy parents</div><h3>Sports Families</h3>
+          <p>No missed emails. One app, unified payments, a multi-child dashboard and direct coach messaging.</p>
+        </div>
+        <div class="card lift" style="--d:240ms">
+          <div class="n">Next-gen athletes</div><h3>The Athletes</h3>
+          <p>Verified stat portfolio, video highlight reel, recruiter access and AI performance insight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" data-title="Why It Wins">
+    <div class="inner">
+      <p class="eyebrow wipe">Why TeamThrive wins</p>
+      <h2 class="wipe">Built on three pillars.</h2>
+      <div class="cols">
+        <div class="card lift" style="--d:60ms">
+          <div class="n">Pillar one</div><h3>Verified Data Network</h3>
+          <p>Every stat, every game, every season — verified and permanent. No other platform creates a record like it.</p>
+        </div>
+        <div class="card lift" style="--d:150ms">
+          <div class="n">Pillar two</div><h3>Multi-Sided Platform</h3>
+          <p>Athletes, coaches, clubs and recruiters each derive value from one another. Every participant strengthens the network.</p>
+        </div>
+        <div class="card lift" style="--d:240ms">
+          <div class="n">Pillar three</div><h3>AI at the Core</h3>
+          <p>Film analysis and performance intelligence that improves with every upload, across every sport and level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────────────────── -->
+  <section class="slide" id="download" data-title="Download">
+    <div class="inner" style="text-align:center">
+      <p class="eyebrow wipe">Live on both stores</p>
+      <h2 class="wipe" style="margin-inline:auto;max-width:14ch">The app is now live.</h2>
+      <p class="lede lift" style="--d:60ms;margin-inline:auto;text-align:center">
+        Free to download. Built by sports parents, designed with coaches.
+      </p>
+      <div class="btns lift" style="--d:140ms;justify-content:center">
+        <a class="store" href="https://apps.apple.com/us/app/team-thrive/id6762251288" target="_blank" rel="noopener">
+          <span><small>Download on the</small>App Store</span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.teamthrive.app" target="_blank" rel="noopener">
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav id="rail" aria-label="Slides"></nav>
+
+<div id="foot">
+  <span id="count"><b>01</b> / 09</span>
+  <span id="hint"><span class="arrow"></span> Scroll</span>
+</div>
+
+<script>
+(function () {
+  var html   = document.documentElement;
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  if (!slides.length) return;
+
+  var rail    = document.getElementById('rail');
+  var totalEl = document.getElementById('count');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var index  = 0;
+  var locked = false;
+
+  /* out, beat, in — the outgoing slide's text wipes back out before the
+     next one arrives, which is what makes it read as in AND out */
+  var BEAT = reduced ? 0 : 340;
+  var LOCK = reduced ? 80 : 1050;
+
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  totalEl.innerHTML = '<b>01</b> / ' + pad(slides.length);
+  /* query after the rewrite above — the markup's original <b> is gone */
+  var countEl = totalEl.querySelector('b');
+
+  /* dots */
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', s.dataset.title || ('Slide ' + (i + 1)));
+    b.addEventListener('click', function () { go(i); });
+    rail.appendChild(b);
+  });
+  var dots = [].slice.call(rail.children);
+
+  function paint() {
+    dots.forEach(function (d, i) { d.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+    countEl.textContent = pad(index + 1);
+    document.body.classList.toggle('at-end', index === slides.length - 1);
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + (slides[index].id || (index + 1)));
+    }
+  }
+
+  function go(next) {
+    if (locked || next === index || next < 0 || next >= slides.length) return;
+    locked = true;
+
+    slides[index].classList.remove('visible');   // plays the motion in reverse
+    var from = index;
+    index = next;
+    paint();
+
+    setTimeout(function () {
+      slides[index].classList.add('visible');
+      var h = slides[index].querySelector('h1, h2, .big-quote');
+      if (h) { h.setAttribute('tabindex', '-1'); }
+      slides[from].setAttribute('aria-hidden', 'true');
+      slides[index].removeAttribute('aria-hidden');
+    }, BEAT);
+
+    setTimeout(function () { locked = false; }, LOCK);
+  }
+
+  var nextSlide = function () { go(index + 1); };
+  var prevSlide = function () { go(index - 1); };
+
+  /* ── Wheel ──────────────────────────────────────────────────────
+     A trackpad fires a long tail of momentum events for one physical
+     gesture. Ignore everything while locked, and additionally require
+     a quiet gap before the next gesture counts, so one flick moves one
+     slide rather than four. */
+  var lastWheel = 0;
+  window.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // horizontal, ignore
+    e.preventDefault();
+    var now = Date.now();
+    if (locked || now - lastWheel < 120) { lastWheel = now; return; }
+    if (Math.abs(e.deltaY) < 8) return;
+    lastWheel = now;
+    e.deltaY > 0 ? nextSlide() : prevSlide();
+  }, { passive: false });
+
+  /* ── Touch ──────────────────────────────────────────────────────── */
+  var y0 = null;
+  window.addEventListener('touchstart', function (e) {
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (e.cancelable) e.preventDefault();      // stop rubber-banding
+  }, { passive: false });
+  window.addEventListener('touchend', function (e) {
+    if (y0 === null) return;
+    var dy = y0 - e.changedTouches[0].clientY;
+    y0 = null;
+    if (Math.abs(dy) < 44) return;
+    dy > 0 ? nextSlide() : prevSlide();
+  }, { passive: true });
+
+  /* ── Keyboard ───────────────────────────────────────────────────── */
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); nextSlide(); }
+    else if (k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft')              { e.preventDefault(); prevSlide(); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End')  { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  /* header Download jumps to the last slide */
+  document.querySelectorAll('[data-goto]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); go(+el.dataset.goto); });
+  });
+
+  slides.forEach(function (s, i) { if (i) s.setAttribute('aria-hidden', 'true'); });
+  paint();
+
+  /* ── Hero word cycler, same list as the live site ───────────────── */
+  var cyc = document.getElementById('sport');
+  if (cyc && !reduced) {
+    var words = ['soccer','basketball','football','baseball','volleyball','lacrosse',
+                 'softball','hockey','wrestling','tennis','swimming','track',
+                 'gymnastics','rowing','field hockey','cross country'];
+    var w = 0, c = 0;
+    (function type() {
+      var word = words[w];
+      cyc.textContent = word.slice(0, ++c);
+      if (c < word.length) { setTimeout(type, 80); }
+      else {
+        setTimeout(function () {
+          cyc.textContent = ''; c = 0; w = (w + 1) % words.length;
+          setTimeout(type, 120);
+        }, 1100);
+      }
+    })();
+  }
+})();
+</script>
+</body>
+</html>

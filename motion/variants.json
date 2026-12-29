@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v1",
+    "name": "Conveyor",
+    "blurb": "The outgoing panel slides straight up and off the top while the next one rises into its place. This is the closest copy of the site Aliza sent."
+  },
+  {
+    "id": "v2",
+    "name": "Stack",
+    "blurb": "The scrollbar still works normally. Each section pins to the top of the screen and the next one climbs over it like a card, dimming and shrinking the one underneath."
+  },
+  {
+    "id": "v3",
+    "name": "Curtain",
+    "blurb": "A full-screen brand panel sweeps across, the page changes behind it, and it sweeps away. The hardest cut of the five, and the most branded."
+  },
+  {
+    "id": "v4",
+    "name": "Depth",
+    "blurb": "Panels come toward you. The one you are leaving scales up and blurs past the camera while the next rises out of focus from behind it."
+  },
+  {
+    "id": "v5",
+    "name": "Sidestep",
+    "blurb": "The deck runs sideways. Panels leave to the left and arrive from the right, with a slight tilt so it reads as a reel rather than a slideshow."
+  },
+  {
+    "id": "v6",
+    "name": "Broadcast",
+    "blurb": "Angled team-colour bands whip across the screen the way they do between plays on a broadcast, and the page has already changed when they clear. A scoreboard counts the sections."
+  },
+  {
+    "id": "v7",
+    "name": "Kickoff",
+    "blurb": "No graphics, just athletic timing. The panel you leave accelerates away under a motion streak, and the one arriving overshoots and settles the way a body does when it plants."
+  },
+  {
+    "id": "v8",
+    "name": "Will",
+    "blurb": "The reference site’s own mechanism, measured off the live page: one tall filmstrip that moves exactly one screen per step in about 400ms, overshoots, springs back, and follows your scroll one-to-one before it commits."
+  },
+  {
+    "id": "v9",
+    "name": "Ball",
+    "blurb": "A ball passes the camera, lit and textured and spinning, and the section has changed by the time it has gone. A different sport each time: soccer, basketball, tennis, volleyball, baseball."
+  }
+]

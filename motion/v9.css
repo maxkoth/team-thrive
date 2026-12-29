@@ -1,0 +1,128 @@
+/* TeamThrive transition study — Ball.
+   A ball passes the camera, lit and textured and spinning, and the section has changed by the time it has gone. A different sport each time: soccer, basketball, tennis, volleyball, baseball.
+   Loaded only for ?motion=v9; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.deck, html.deck body { height: 100%; overflow: hidden; }
+    html.deck body { position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .slide-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide-scroll::-webkit-scrollbar { display: none; }
+    /* Only the section itself fills the slide; a short companion
+       element such as the ticker keeps its own height. */
+    .slide-scroll > *:first-child { min-height: 100%; }
+
+    /* Visibility is switched only after the move has finished, so the
+       outgoing slide is still painted while it travels. */
+    .slide            { visibility: hidden; }
+    .slide.is-active  { visibility: visible; }
+
+    /* Progress rail — the reference site carries one too. */
+    #deck-rail {
+      position: fixed; z-index: 9400;
+      right: 26px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    #deck-rail button {
+      width: 8px; height: 8px; padding: 0; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.42);
+      background: transparent; cursor: pointer;
+      transition: background .3s ease, transform .3s ease, border-color .3s ease;
+    }
+    #deck-rail button[aria-current="true"] {
+      background: var(--green, #22D3C5);
+      border-color: var(--green, #22D3C5);
+      transform: scale(1.5);
+    }
+    #deck-rail.on-light button { border-color: rgba(10,10,12,.4); }
+    #deck-rail.on-light button[aria-current="true"] { border-color: var(--green, #22D3C5); }
+    @media (max-width: 768px) { #deck-rail { right: 12px; } }
+
+    #deck-count {
+      position: fixed; z-index: 9400; left: 30px; bottom: 26px;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      color: rgba(255,255,255,.5); pointer-events: none;
+      mix-blend-mode: difference;
+    }
+    @media (max-width: 768px) { #deck-count { left: 16px; bottom: 16px; } }
+
+    /* The ticker is a band inside the hero slide here, not a page strip. */
+    html.deck #ticker { position: relative !important; }
+    html.deck #hero-fade { pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none !important; }
+    }
+
+    /* Opacity only. Scaling a full-screen section costs a re-raster of
+       everything on it, and the ball is carrying the moment anyway. */
+    .slide {
+      opacity: 0;
+      transition: opacity .28s ease .33s, visibility 0s linear .9s;
+    }
+    .slide.is-active {
+      opacity: 1;
+      transition: opacity .28s ease .33s, visibility 0s;
+    }
+
+    #deck-ball-stage {
+      position: fixed; inset: 0; z-index: 9300;
+      display: grid; place-items: center;
+      pointer-events: none; overflow: hidden;
+    }
+
+    #deck-ball {
+      position: absolute;
+      width: 760px; height: 760px;
+      transform: scale(.05);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #deck-ball canvas { display: block; width: 100%; height: 100%; }
+
+    /* Two bitmaps. The lower one is the ball's surface and spins; the
+       upper one is the light and never moves. Lighting that stays put
+       over a texture that turns is what makes it a sphere rather than
+       a disc. */
+    #deck-ball .tt-tex {
+      position: absolute; inset: 0;
+      animation: tt-ball-spin 2.1s linear infinite;
+      will-change: transform;
+    }
+    #deck-ball .tt-light { position: absolute; inset: 0; }
+    @keyframes tt-ball-spin { to { transform: rotate(360deg); } }
+
+    #deck-ball.fly { animation: tt-ball .9s cubic-bezier(.38,0,.32,1) forwards; }
+    @keyframes tt-ball {
+      0%   { transform: translate3d(0,80px,0) scale(.05); opacity: 0; }
+      13%  {                                              opacity: 1; }
+      48%  { transform: translate3d(0,0,0)    scale(1);    opacity: 1; }
+      73%  { transform: translate3d(0,0,0)    scale(1.3);  opacity: 0; }
+      100% { transform: translate3d(0,0,0)    scale(1.5);  opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { #deck-ball-stage { display: none; } }
+  

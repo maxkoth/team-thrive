@@ -1,0 +1,32 @@
+/* TeamThrive transition study — Stack.
+   The scrollbar still works normally. Each section pins to the top of the screen and the next one climbs over it like a card, dimming and shrinking the one underneath.
+   Loaded only for ?motion=v2; the page itself is unchanged. */
+
+    /* The scroll-reveal layer this variant replaces. */
+    .reveal, .reveal.exiting, .wipe, .reveal-media {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      -webkit-mask-image: none !important;
+              mask-image: none !important;
+    }
+    .js .hero-inner > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+    html.stack { scroll-behavior: auto; }
+    .stack-item {
+      position: sticky;
+      top: 0;
+      will-change: transform, filter;
+      transform-origin: 50% 0%;
+    }
+    .stack-item > * { position: relative; z-index: 1; }
+    .stack-shade {
+      position: absolute; inset: 0; z-index: 2;
+      background: #07070A; opacity: 0; pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stack-item { position: static; transform: none !important; }
+      .stack-shade { display: none; }
+    }
+  
