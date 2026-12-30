@@ -53,6 +53,8 @@ export function problem(answer) {
   const p = a.replace(/\b(?:no app|nothing|can['’]?t|cannot|can not|not|don['’]t|doesn['’]t)\b[^.!?]{0,50}\b100\s*(?:%|percent)/gi, '');
   if ([...p.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:%|percent|por ciento)/gi)].some((m) => m[1] !== '3')) return 'price';
   if (/\b(?:one|two|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s+(?:dollars?|bucks|cents?|percent)\b|\bhalf[\s-]price|\b(?:promo|coupon|discount)\s+code\s+(?:is\b|[A-Z0-9]{4,})/i.test(a)) return 'price';
+  /* Upbeat is fine; ranking ourselves above other apps isn't. */
+  if (/\b(?:is|are|we['’]re|it['’]s|has|have|offers?|as)\s+(?:(?!not\b|never\b)\w+\s+)?the\s+(?:(?:very|absolute)\s+)?(?:quickest|fastest|easiest|simplest|cheapest|safest|#\s?1|number one|best)\b(?!\s+(?:way|place|route|option|step|next|thing|time|person|people|plan|fit|choice))|\b(?:quickest|fastest|easiest|cheapest)\s+(?:\w+\s+){0,2}(?:app|onboarding|setup|platform)\b|\b(?:faster|quicker|cheaper|better) than (?:any|every|all|other|teamsnap|gamechanger|band|spond|heja|sportsengine)\b/i.test(a)) return 'claim';
   if (/\b(?:f+u+c+k\w*|s+h+i+t+\w*|b+i+t+c+h\w*|asshole\w*|cunt\w*|n+i+g+g+\w*|f+a+g+g*o*t*s*|porn\w*)\b/i.test(a)) return 'language';
   const w = words(a);
   for (let i = 0; i + RUN <= w.length; i++) if (ruleRuns.has(w.slice(i, i + RUN).join(' '))) return 'instructions';

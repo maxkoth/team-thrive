@@ -242,7 +242,7 @@
       l: APPS, n: ['legit', 'demo', 'cost'] },
     { id: 'users', q: 'How many teams use it?',
       k: ['how many+users|clubs|teams|people|downloads|customers|coaches|families|parents|members', 'who+uses+it|this|app', 'who else uses', 'popular', 'well known', 'which+clubs+use', 'what+clubs+use', 'what teams use', 'which teams', 'any clubs near', 'number of users', 'how big is'],
-      a: 'I don’t have a number to share. Team Thrive is new: it came out in May 2026 and has been updated regularly since.\n\nIf you’d like to hear how other clubs use it, ask through the contact page.',
+      a: 'Team Thrive is new and growing. It came out in May 2026 and has been updated regularly since.\n\nIf you’d like to hear how other clubs use it, ask through the contact page.',
       l: [CONTACT], n: ['reviews', 'legit', 'demo'] },
     { id: 'launched', q: 'How long has it been around?',
       k: ['!when+come|came|launch|founded|created', '!how long+been', 'how long+around|business|existed|exist|running|out', 'when+launch|launched|start|started|founded|created|released|made|established|begin', 'how old is team thrive', 'how old+app|company', 'how new', 'is it new', 'brand new', 'new app', 'new company', 'startup', 'start up', 'last update', 'recently updated', 'still updated', 'how often+update|updated'],
@@ -262,7 +262,7 @@
       l: [CONTACT], n: ['app', 'feedback'] },
     { id: 'jobs', q: 'Are you hiring?',
       k: ['hiring', 'job', 'jobs', 'career', 'careers', 'internship', 'internships', 'intern', 'work for you', 'work for team thrive', 'work at team thrive', 'work with you guys', 'join your team', 'join the company', 'open positions', 'apply for', 'resume', 'employment', 'ambassador', 'be a tester', 'beta tester', 'volunteer for you'],
-      a: 'I don’t have any open roles listed here. If you’d like to work with Team Thrive, send a short note through the contact page saying what you do.',
+      a: 'We’d love to hear from you. I don’t have open roles listed here, but you can send a short note through the contact page saying what you do.',
       l: [CONTACT], n: ['who', 'what'] },
     { id: 'business', q: 'Can I partner, invest or write about you?',
       k: ['!funding|raised|invest|investor|valuation|revenue', '!sponsorship|sponsorships|sponsor', '!interview', '!partner+with|we|you', '!reporter|journalist', 'invest', 'investor', 'investors', 'investing', 'investment', 'funding', 'raise+money|round', 'valuation', 'revenue', 'stock', 'shares', 'partner', 'partnership', 'partnerships', 'partner with you', 'sponsor', 'sponsorship', 'sponsors', 'affiliate', 'reseller', 'collaborate', 'press', 'media inquiry', 'journalist', 'reporter', 'interview', 'podcast', 'influencer', 'advertise with', 'white label', 'acquire', 'acquisition', 'pitch deck', 'sell you', 'vendor', 'proposal'],
@@ -270,7 +270,7 @@
       l: [CONTACT, ['About us', 'about.html']], n: ['who', 'what'] },
     { id: 'social', q: 'Are you on social media?',
       k: ['instagram', 'facebook page', 'tiktok', 'twitter', 'linkedin', 'youtube', 'social media', 'socials', 'follow you', 'follow+team thrive', 'newsletter', 'mailing list', 'blog', 'updates by email'],
-      a: 'I don’t have official social accounts to point you to here. For news about the app, check the version history on the App Store or Google Play, or ask through the contact page.',
+      a: 'The best places for news are the app’s version history on the App Store and Google Play, and the contact page. I don’t have social accounts to point you to here.',
       l: [CONTACT], n: ['soon', 'talk'] },
     { id: 'feedback', q: 'How do I send feedback or ideas?',
       k: ['feedback', 'suggestion', 'suggestions', 'suggest', 'feature request', 'request a feature', 'i have an idea', 'have an idea', 'you should add', 'can you add+feature', 'please add', 'i wish', 'would be nice if', 'would be great if', 'improve the app', 'leave a review', 'write a review', 'rate the app', 'complaint', 'complain', 'file a complaint'],
@@ -278,7 +278,7 @@
       l: [CONTACT].concat(APPS), n: ['soon', 'talk'] },
     { id: 'response', q: 'How long until I hear back?',
       k: ['!how long+reply|response|respond|answer|hear', '!someone+get back', '!how fast|quickly|soon+respond|reply|answer|response', 'how long+reply|respond|response|answer|hear|back', 'when+reply|respond|hear back|answer', 'response time', 'nobody+replied|answered|responded', 'no one+replied|answered|responded|answers', 'no response', 'no reply', 'havent heard back', 'didnt hear back', 'never got back', 'still waiting', 'support hours', 'your hours', 'what are your hours', 'open on weekends', 'business hours', 'are you open', '24 7', 'waiting for a reply'],
-      a: 'Team Thrive replies by email after you send the contact form. I don’t have an exact time or set hours.\n\nIf you’ve been waiting, check your spam folder, then send another note and mention the first one. If it’s about your team, your coach or club may be faster.',
+      a: 'Yes, the team will reply by email after you send the contact form.\n\nIf you’ve been waiting, check your spam folder, then send another note and mention the first one. If it’s about your team, your coach or club may be faster.',
       l: [CONTACT], n: ['talk', 'app'] },
     { id: 'phonecall', q: 'Is there a phone number?',
       k: ['phone number', 'number to call', 'can i call', 'call you', 'call someone', 'call me', 'telephone', 'hotline', 'phone support', 'email address', 'your email', 'whats your email', 'support email', 'live chat', 'text you'],
@@ -332,7 +332,7 @@
       n: ['start', 'coaches', 'assistant'] },
     { id: 'setuptime', q: 'How long does setup take?',
       k: ['!training+coaches|parents|staff', '!take+lot|much+time', '!easy|hard|difficult|complicated+use|set|learn|it', '!how long+set up|get going|get started|to start', 'how long+set|setup|start|onboard|get+up|going|started|running', 'how long+take', 'hard+use|set|setup|learn', 'easy+use|set|setup|learn', 'difficult', 'complicated', 'simple', 'user friendly', 'not tech savvy', 'not good with technology', 'bad with technology', 'not technical', 'tech savvy', 'learning curve', 'tutorial', 'instructions', 'user guide', 'manual', 'training', 'how+learn+use', 'time consuming', 'lot of work'],
-      a: 'It depends on how many teams you have, so I won’t promise a time. A single team needs a roster, a few events and one link to share with parents.\n\nTo make it easier:\n\n• New coaches and parents get a quick tour in the app\n• You can import a roster you already have\n• Team Thrive can set up your teams for you. Ask through the contact page.',
+      a: 'Getting started is quick and simple. A coach creates the team and shares one link or QR code, and parents fill in the rest.\n\n• Already have a roster? You can import it\n• The app shows tips the first time you sign in\n• Want even less to do? Team Thrive can set up your teams and rosters for you\n\nBook a free demo to see how it would work for your club.',
       l: [DEMO, CONTACT], n: ['start', 'demo', 'clubs'] },
     { id: 'importfile', q: 'Can I import from a spreadsheet?',
       k: ['!import|upload|transfer|copy|migrate|move+roster|spreadsheet|excel|csv|data', 'import+excel|spreadsheet|csv|sheet|sheets|teamsnap|sportsengine|file', 'excel', 'spreadsheet', 'spreadsheets', 'csv', 'google sheets', 'upload+roster|list|spreadsheet', 'transfer+roster|data|team|everything', 'move+data|roster|everything|over', 'copy+roster', 'bring+roster|data', 'migrate', 'switch+from', 'switching from', 'export+from'],
@@ -872,7 +872,7 @@
       links([CONTACT]);
       chips(near3);
     } else {
-      say('I don’t have an answer to that one, and I don’t want to guess. Send a note on the contact page and Team Thrive will reply by email, or try one of these.' + (careful ? SAFE_LINE : ''));
+      say('Good question! The team can answer that one for you. Send a note on the contact page and they’ll reply by email, or try one of these.' + (careful ? SAFE_LINE : ''));
       links([CONTACT]);
       chips(START);
     }

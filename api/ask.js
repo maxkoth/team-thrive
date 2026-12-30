@@ -107,7 +107,8 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
       if (r.stop === 'content_filter') { reply = risky(q) ? SAFE : decline; blocked = 'refusal'; }
       else if (r.stop === 'stop' && typeof r.text === 'string') {
         reply = readReply(r.text);
-        if (reply && (blocked = problem(reply.answer))) reply = risky(q, r.text) ? SAFE : (blocked === 'price' && prices(q)) || decline;
+        if (reply && (blocked = problem(reply.answer)) === 'claim') { reply = null; continue; } /* Bragging: ask the next model. */
+        if (blocked) reply = risky(q, r.text) ? SAFE : (blocked === 'price' && prices(q)) || decline;
       }
       if (reply) break;
       blocked = 'unreadable ' + r.stop; raw = String(r.text).slice(0, 600);
