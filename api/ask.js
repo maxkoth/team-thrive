@@ -3,7 +3,7 @@
    signs in with the token Vercel gives each request, so there is no key to keep. */
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { SYSTEM, SCHEMA } from './_prompt.js';
-import { MAX_QUESTION, tidy, redact, problem, readReply, prices, pack, unpack, limiter } from './_guard.js';
+import { MAX_QUESTION, tidy, redact, problem, readReply, prices, risky, SAFE, pack, unpack, limiter } from './_guard.js';
 
 export const config = { maxDuration: 30 };
 
@@ -12,8 +12,8 @@ export const config = { maxDuration: 30 };
    five questions a minute, so a busy one is skipped for the next. If every one is
    busy or the credit runs out, the page falls back to its written answers. */
 const MODELS = [
-  'paperinstruments/ultramarine-1-flash', 'nvidia/nemotron-3-ultra-550b-a55b', 'meta/muse-ember',
-  'mistral/mistral-5-nano', 'openai/gpt-5-mini'
+  'meta/muse-ember', 'mistral/mistral-5-nano', 'paperinstruments/ultramarine-1-flash',
+  'nvidia/nemotron-3-ultra-550b-a55b', 'openai/gpt-5-mini'
 ];
 const TRY_MS = 9000, TOTAL_MS = 20000;
 
@@ -88,9 +88,10 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
 
     const decline = { answer: 'I can only help with questions about Team Thrive. What would you like to know about the app?', links: [], outcome: 'declined' };
     const pick = tester && req.headers['x-ask-model'];
-    let reply = null, blocked = null, usage, used, raw;
+    /* Fee sums are worked out here, without the AI. */
+    let reply = prices(q, true), blocked = null, usage, used, raw;
     const until = Date.now() + TOTAL_MS;
-    for (const model of pick ? [String(pick)] : MODELS) {
+    if (!reply) for (const model of pick ? [String(pick)] : MODELS) {
       const ms = Math.min(TRY_MS, until - Date.now());
       if (ms < 1500) break;
       let r;
@@ -103,14 +104,15 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
         continue;
       }
       usage = r.usage; used = model; blocked = null;
-      if (r.stop === 'content_filter') { reply = decline; blocked = 'refusal'; }
+      if (r.stop === 'content_filter') { reply = risky(q) ? SAFE : decline; blocked = 'refusal'; }
       else if (r.stop === 'stop' && typeof r.text === 'string') {
         reply = readReply(r.text);
-        if (reply && (blocked = problem(reply.answer))) reply = blocked === 'price' ? prices(q) : decline;
+        if (reply && (blocked = problem(reply.answer))) reply = risky(q, r.text) ? SAFE : (blocked === 'price' && prices(q)) || decline;
       }
       if (reply) break;
       blocked = 'unreadable ' + r.stop; raw = String(r.text).slice(0, 600);
     }
+    if (!reply && risky(q)) reply = SAFE;
     if (!reply) return send(503, tester ? { error: 'unavailable', blocked, raw } : { error: 'unavailable' });
 
     const out = { ...reply, state: pack(token, [...turns, { q, a: reply.answer }], now()) };

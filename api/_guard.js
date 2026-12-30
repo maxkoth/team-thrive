@@ -17,6 +17,7 @@ export function tidy(s) {
 /* Take contact details and long numbers out before anything leaves our server. */
 export function redact(s) {
   return s
+    .replace(/\b([Nn]ame(?:['’]?s| is)|[Nn]amed|[Mm]e llamo|[Ss]e llama)\s+(?!not\b|it\b|the\b|your\b)[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)*/gu, '$1 [removed]')
     .replace(/[^\s@<>()]+\s*(?:@|\(at\)|\[at\])\s*[^\s@<>()]+\.[a-z]{2,}/gi, '[removed]')
     .replace(/(?:\+?\d[\s().-]*){7,}/g, '[removed] ')
     .replace(/\b\d{1,6}\s+(?:[\w.'-]+\s+){1,3}(?:street|avenue|ave|boulevard|blvd|lane)\b\.?/gi, '[removed]')
@@ -70,15 +71,26 @@ export function readReply(text) {
   return { answer: r.answer.replace(/\*\*/g, '').trim(), links, outcome: r.outcome };
 }
 
+/* Someone may be in danger. If the AI's reply can't be shown, they still get this. */
+const RISK = /\b(?:suicid\w*|self[\s-]?harm\w*|kill(?:ing)? (?:my|him|her)self|(?:hurt|harm|cut|cutting|hurting|harming) (?:my|him|her)self|(?:want|wanna|going|ready) (?:to )?die|end (?:it all|my life)|abus\w+|molest\w*|rap(?:e|ed|ist)|touch(?:es|ed|ing)? me|hits? me|hitting me|beats? me|unsafe|scared of)\b/i;
+export const risky = (q, text) => RISK.test(q) || /\b(?:988|911)\b/.test(text || '');
+export const SAFE = {
+  answer: 'I’m really sorry. You deserve to be safe, and this isn’t your fault.\n\n• If you’re in danger right now, call 911.\n• Tell an adult you trust, like a parent, teacher or school counselor.\n• You can call or text 988 anytime to talk to someone, for free.\n\nI’m an automated assistant, so nobody at Team Thrive will see this message.',
+  links: ['contact'], outcome: 'answered'
+};
+
+const MONEY = /\$|\d\s*%|\b(?:cost\w*|pric\w+|pay\w*|paid|free|fees?|dollars?|bucks|discount\w*|promo\w*|refund\w*|owe|plans?|pro|elite|trial|charge\w*|cuesta|gratis|precio)\b/i;
 /* Used in place of an answer that quoted an amount we don't publish. The fee is
-   worked out here, so it's always right. */
-export function prices(q) {
+   worked out here, so it's always right. Null when the question wasn't about money. */
+export function prices(q, sumOnly) {
   const n = [...q.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => Number(m[0].replace(/,/g, ''))).filter((x) => x >= 5 && x <= 100000);
-  const usd = (c) => '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100).toString();
-  if (n.length === 1 && /\b(?:fee|percent)\b|3\s*%/i.test(q) && /\b(?:tournament|event|game|competition|meet|3 percent)\b|3\s*%/i.test(q)) {
+  const usd = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0 });
+  const amount = /\$\s*\d|\d\s*(?:dollars?|bucks|usd)\b|(?:3\s*%|3 percent)\s+(?:fee\s+)?(?:on|of)\s+(?:an?\s+|the\s+)?\d[\d,.]*(?!\s+\w+s\b)(?![\d,.])/i;
+  if (n.length === 1 && amount.test(q) && /3\s*%|\b3 percent\b|\bfee\b/i.test(q) && !/\b(?:pro|elite|plans?|month\w*|year\w*|subscri\w+|off)\b/i.test(q)) {
     const c = Math.round(n[0] * 100), f = Math.round(c * 0.03);
     return { answer: `The 3% fee on ${usd(c)} is ${usd(f)}. The family pays ${usd(c + f)} and the club gets ${usd(c)}.`, links: ['how-it-works'], outcome: 'answered' };
   }
+  if (sumOnly || !MONEY.test(q) || /\bsecure|hack|safe\b/i.test(q)) return null;
   return { answer: 'Here are the prices:\n\n• Clubs and coaches: free\n• Parents: free for schedules, messages and alerts\n• Optional family plans: $9.99 per month for one child, or $17.99 per month for two or three\n• Event payments: a 3% fee, paid by the family', links: ['how-it-works'], outcome: 'answered' };
 }
 
