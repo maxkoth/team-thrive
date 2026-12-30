@@ -89,7 +89,7 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
     const decline = { answer: 'I can only help with questions about Team Thrive. What would you like to know about the app?', links: [], outcome: 'declined' };
     const pick = tester && req.headers['x-ask-model'];
     /* Fee sums are worked out here, without the AI. */
-    let reply = prices(q, true), blocked = null, usage, used, raw;
+    let reply = prices(q, true), blocked = null, usage, used, raw, bad = null;
     const until = Date.now() + TOTAL_MS;
     if (!reply) for (const model of pick ? [String(pick)] : MODELS) {
       const ms = Math.min(TRY_MS, until - Date.now());
@@ -107,13 +107,18 @@ export function makeHandler({ ai = gateway, secret, live = LIVE, allow = limiter
       if (r.stop === 'content_filter') { reply = risky(q) ? SAFE : decline; blocked = 'refusal'; }
       else if (r.stop === 'stop' && typeof r.text === 'string') {
         reply = readReply(r.text);
-        if (reply && (blocked = problem(reply.answer)) === 'claim') { reply = null; continue; } /* Bragging: ask the next model. */
-        if (blocked) reply = risky(q, r.text) ? SAFE : (blocked === 'price' && prices(q)) || decline;
+        if (reply && (blocked = problem(reply.answer))) {
+          /* Never shown. Ask the next model, whose answer gets the same check. */
+          reply = risky(q, r.text) ? SAFE : (blocked === 'price' && prices(q)) || null;
+          if (!reply) { bad = blocked; raw = r.text.slice(0, 600); continue; }
+        }
       }
       if (reply) break;
       blocked = 'unreadable ' + r.stop; raw = String(r.text).slice(0, 600);
     }
     if (!reply && risky(q)) reply = SAFE;
+    /* Bragging falls back to the site's own written answer instead. */
+    if (!reply && bad && bad !== 'claim') { reply = decline; blocked = bad; }
     if (!reply) return send(503, tester ? { error: 'unavailable', blocked, raw } : { error: 'unavailable' });
 
     const out = { ...reply, state: pack(token, [...turns, { q, a: reply.answer }], now()) };
