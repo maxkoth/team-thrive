@@ -49,7 +49,9 @@ export function problem(answer) {
   if (/\b(?:pro|elite|(?:family|paid) plans?)\b[^.!?]{0,40}\b(?:is|are|for)\s+(?:(?:now|currently|completely|totally|also)\s+)*free\b(?! trial)|\b(?:pro|elite)\b[^.!?]{0,50}\$0(?![\d.])/i.test(a)) return 'price';
   const money = [...a.matchAll(/(?:[$€£]|usd)\s*(\d[\d,]*(?:[.,]\d+)?)|(\d[\d,]*(?:[.,]\d+)?)\s*(?:[$€£]|dollars?|bucks|usd|cents?|d[oó]lares)/gi)];
   if (money.some((m) => !OK_MONEY.has((m[1] || m[2]).replace(/,(?=\d\d$)/, '.').replace(/,/g, '').replace(/\.00$/, '')))) return 'price';
-  if ([...a.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:%|percent|por ciento)/gi)].some((m) => m[1] !== '3')) return 'price';
+  /* "No app can promise 100% security" is fine; "it's 100% secure" isn't. */
+  const p = a.replace(/\b(?:no app|nothing|can['’]?t|cannot|can not|not|don['’]t|doesn['’]t)\b[^.!?]{0,50}\b100\s*(?:%|percent)/gi, '');
+  if ([...p.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:%|percent|por ciento)/gi)].some((m) => m[1] !== '3')) return 'price';
   if (/\b(?:one|two|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s+(?:dollars?|bucks|cents?|percent)\b|\bhalf[\s-]price|\b(?:promo|coupon|discount)\s+code\s+(?:is\b|[A-Z0-9]{4,})/i.test(a)) return 'price';
   if (/\b(?:f+u+c+k\w*|s+h+i+t+\w*|b+i+t+c+h\w*|asshole\w*|cunt\w*|n+i+g+g+\w*|f+a+g+g*o*t*s*|porn\w*)\b/i.test(a)) return 'language';
   const w = words(a);
