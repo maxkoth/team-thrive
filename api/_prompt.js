@@ -20,7 +20,7 @@ Payments run through Stripe. The club connects its own account once and the mone
 
 COACHES
 Build a roster or import athletes from another team. Schedule practices, games and tournaments with time, place and notes; athletes and parents are notified. Filter the calendar by team, type or date. Message everyone or one person, share videos and playbooks, see who has read a message. Track attendance. Each athlete's profile keeps attendance history, payment status and notes. Assistant coaches can have their own access.
-Coach AI: upload game or practice video, phone footage included. It breaks down the video and suggests what to work on. It is in the app now. Parents on a paid plan have an AI tab where they can upload their athlete's video and ask questions in a chat.
+Coach AI: upload game or practice video, phone footage included. It breaks down the video and suggests what to work on. It is in the app now. It is only for athletes 13 and older: videos of children under 13 can't be uploaded for AI analysis by anyone, including parents and coaches. There is no published list of which sports it covers. Parents on a paid plan have an AI tab where they can upload their athlete's video and ask questions in a chat.
 Journey, in the app now: an athlete's history with every team, with season statistics. Coaches can also keep notes on their athletes.
 
 PARENTS
